@@ -21,13 +21,13 @@ This exercise should take approximately **55** minutes to complete.
 ## Before you start
 
 1. Complete [Lab 1](01-inspect-and-prepare-dev.md).
-2. Use the same Dev solution and assigned maker account.
+2. Switch from Lab 1 QA inspection to your assigned **Dev** sandbox. Use the unmanaged learner solution and assigned maker account.
 
    - The admin has provided a licensed browser-based lab environment, the publisher and the sample Account.
 
 3. Open the [schema](../../labfiles/starter/schema.csv), [two request inputs](../../labfiles/data/onboarding-requests.csv) and [evidence log](../../labfiles/starter/day1-evidence.csv).
 
-4. Verify that the learner solution has no Onboarding Request table or that a resumed build matches the schema.
+4. On the **build path**, verify that the learner solution has no Onboarding Request table or that a resumed build matches the schema. On the **supplied-starter path**, verify that the imported solution already contains the table and app.
 
    - The starting request count for the two exact test names is zero.
 5. Ask the instructor before removing old rows.
@@ -39,8 +39,7 @@ This exercise should take approximately **55** minutes to complete.
 ## Choose your Lab 2 path
 
 - **Build path:** Start with **Build the onboarding intake**. Continue through **Verify the intake**, then go to **Review your results**.
-- **Supplied-starter path:** Start at **Verify the supplied starter** only if your instructor has provided the published starter or the
-  [CustomerOnboardingExtension_1_0_0_1.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip) package. Follow that section’s links to the shared practice tasks.
+- **Supplied-starter path:** Start at **Verify the supplied starter** only if your instructor has provided the published starter. Follow that section’s links to the shared practice tasks.
 
 ## Build the onboarding intake
 
@@ -50,7 +49,7 @@ Create the request table and publish the app components.
 
 Each request needs one accountable customer record and its own follow-up decision.
 
-1. In [Power Apps](https://make.powerapps.com/) at `https://make.powerapps.com/`, select assigned Dev and open **Solutions** > **Customer Onboarding Extension**.
+1. In [Power Apps](https://make.powerapps.com/){:target="_blank"} at `https://make.powerapps.com/`, select assigned Dev and open **Solutions** > **Customer Onboarding Extension**.
 
 2. Select **New** > **Table** > **Set advanced properties** if the table menu offers design choices.
 3. Enter the [table settings](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entities-portal).
@@ -116,8 +115,8 @@ Give the coordinator a form for a single request and a filtered queue for the fo
 9. Select **Edit filters** > **Add** > **Add row**, set **Follow-up required** **Equals** **Yes**, and select **OK**.
 10. Save and publish the [filtered view](https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-edit-view-filters).
 
-11. In the solution, select **New** > **App** > **Model-driven app**.
-12. Enter `Customer Onboarding` and select **Create**.
+11. In **Solutions**, open your unmanaged **Customer Onboarding Extension** solution from Lab 1. Within that solution, select **New** > **App** > **Model-driven app**.
+12. Enter `Customer Onboarding` and select **Create**. This creates the app inside the solution. After publishing, verify that the app appears under the solution’s **Apps** list.
 13. In the designer select **Add page** > **Dataverse table**, select **Onboarding Request**, keep **Show in navigation**, then select **Add**.
 14. In **Pages**, select the Onboarding Request form.
 15. On the right, confirm **Onboarding Intake** is under **In this app**, or use **…** > **Add**.
@@ -276,15 +275,13 @@ Use the learner-created `Harbor Demo Onboarding - Account check` request. Apply 
 
 ## Verify the supplied starter
 
-Use this path when the starter already exists in the assigned environment or when the instructor directs you to import
-[CustomerOnboardingExtension_1_0_0_1.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip).
-The package creates the unmanaged `Customer Onboarding Extension` solution, version `1.0.0.1`, using the `d365lab` publisher.
+Use this path after Lab 1 when the instructor has assigned the supplied starter. If it has been pre-imported, verify the app and table in your assigned Dev solution and proceed to the walkthrough. If the instructor directs you to import it, use **Solutions** > **Import solution** in assigned Dev and select the unmanaged `CustomerOnboardingExtension_1_0_0_1.zip` from the extracted participant bundle. Wait for **Success** in solution history, then open **Customer Onboarding Extension**. Confirm the app and request table are present. If **Play** is unavailable or changes are still in draft after the unmanaged import, have the instructor verify publication, publish the solution in the assigned Dev allocation, then retry. Use the build path if the instructor asks you to create these components yourself.
 
 > **Pacing for the supplied starter.** Use this as an alternative to building the components. Spend up to 10 minutes inspecting the app, form, rule and two views, 15 on the load and reset checks, 15 on the manual record and queue exercises, and 15 on comparing evidence and diagnosing a failed check. Use [Create and verify both practice requests](#create-and-verify-both-practice-requests) and [Save and reverse a queue transition](#save-and-reverse-a-queue-transition) for the manual work.
 
 ### Load, review and reset synthetic data
 
-Use this walkthrough when the instructor has already imported the starter into your allocated environment. The build exercises above apply when you are creating the components yourself.
+Use this walkthrough after confirming the supplied starter is present in your assigned Dev sandbox.
 
 1. Open **Customer Onboarding** > **Onboarding Requests**.
 2. Select **Active Onboarding Requests**.
@@ -324,7 +321,7 @@ Use this walkthrough when the instructor has already imported the starter into y
 19. Use the seeded rows for this walkthrough.
 20. Use the original exercise records for edits such as testing a blank note.
 21. Keep the exact seed names and note values intact until reset.
-22. Changed markers and manually created rows are outside this reset.
+22. Changed markers and manually created rows are outside this reset. After this walkthrough, return to **Create and verify both practice requests**, **Diagnose the missing queue entry**, and **Save and reverse a queue transition**, in that order. Skip the table, form, view and app creation steps on this route.
 
 > **You should see…** two requests in the active view, one in the follow-up view and zero marked requests after confirming reset and refreshing.
 >
@@ -362,6 +359,6 @@ You built the request model and the coordinator’s app, tested both visibility 
 1. Close unsaved test records without creating extra rows.
 2. Ensure the original notes have been restored.
 
-3. Keep the solution, published rule, app and two seed requests for Day 2.
-4. Confirm the supplied Account and the sample solution are still available.
+3. Keep the solution, published rule, app and two manually created Harbor practice requests for Day 2. Leave both receipt flags **No** and the original Yes note restored. If you ran the starter reset, leave its marked seed rows removed.
+4. Verify the Account and practice records in your assigned **Dev** sandbox.
 5. The lab administrator runs any environment reset after evidence is approved.
