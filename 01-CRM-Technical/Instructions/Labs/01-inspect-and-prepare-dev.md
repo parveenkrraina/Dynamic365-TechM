@@ -31,6 +31,9 @@ This exercise should take approximately **50** minutes to complete.
    [evidence log](../../labfiles/starter/day1-evidence.csv).
 4. Obtain the sample solution name, app URL, sample row name and test identity instructions from
    the instructor.
+   - When using the supplied-starter path, the learner package is
+     [CustomerOnboardingExtension_1_0_0_1.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip).
+     Import it into the assigned Dev environment only if the instructor directs you to do so.
    - The sample is an inspection baseline.
 
 ### Suggested pacing

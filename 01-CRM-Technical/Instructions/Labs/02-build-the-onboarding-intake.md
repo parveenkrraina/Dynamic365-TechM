@@ -39,7 +39,8 @@ This exercise should take approximately **55** minutes to complete.
 ## Choose your Lab 2 path
 
 - **Build path:** Start with **Build the onboarding intake**. Continue through **Verify the intake**, then go to **Review your results**.
-- **Supplied-starter path:** Start at **Verify the supplied starter** only if your instructor has provided the published starter. Follow that section’s links to the shared practice tasks.
+- **Supplied-starter path:** Start at **Verify the supplied starter** only if your instructor has provided the published starter or the
+  [CustomerOnboardingExtension_1_0_0_1.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip) package. Follow that section’s links to the shared practice tasks.
 
 ## Build the onboarding intake
 
@@ -49,7 +50,7 @@ Create the request table and publish the app components.
 
 Each request needs one accountable customer record and its own follow-up decision.
 
-1. In [Power Apps](https://make.powerapps.com/){:target="_blank"} at `https://make.powerapps.com/`, select assigned Dev and open **Solutions** > **Customer Onboarding Extension**.
+1. In [Power Apps](https://make.powerapps.com/) at `https://make.powerapps.com/`, select assigned Dev and open **Solutions** > **Customer Onboarding Extension**.
 
 2. Select **New** > **Table** > **Set advanced properties** if the table menu offers design choices.
 3. Enter the [table settings](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entities-portal).
@@ -275,7 +276,9 @@ Use the learner-created `Harbor Demo Onboarding - Account check` request. Apply 
 
 ## Verify the supplied starter
 
-Use this path when the starter already exists in the assigned environment.
+Use this path when the starter already exists in the assigned environment or when the instructor directs you to import
+[CustomerOnboardingExtension_1_0_0_1.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip).
+The package creates the unmanaged `Customer Onboarding Extension` solution, version `1.0.0.1`, using the `d365lab` publisher.
 
 > **Pacing for the supplied starter.** Use this as an alternative to building the components. Spend up to 10 minutes inspecting the app, form, rule and two views, 15 on the load and reset checks, 15 on the manual record and queue exercises, and 15 on comparing evidence and diagnosing a failed check. Use [Create and verify both practice requests](#create-and-verify-both-practice-requests) and [Save and reverse a queue transition](#save-and-reverse-a-queue-transition) for the manual work.
 

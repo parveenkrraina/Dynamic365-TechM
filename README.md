@@ -33,6 +33,7 @@ The resulting solution includes:
       accounts.csv
       onboarding-requests.csv
     starter/
+      CustomerOnboardingExtension_1_0_0_1.zip
       01-start-here.md
       day1-evidence.csv
       schema.csv
@@ -47,6 +48,7 @@ The resulting solution includes:
 | [onboarding-requests.csv](01-CRM-Technical/labfiles/data/onboarding-requests.csv) | Guided names and values for the two manual practice requests. |
 | [day1-evidence.csv](01-CRM-Technical/labfiles/starter/day1-evidence.csv) | Evidence log for solution, access, table, view, rule, and validation observations. |
 | [01-start-here.md](01-CRM-Technical/labfiles/starter/01-start-here.md) | Starting-state checks and resume guidance. |
+| [CustomerOnboardingExtension_1_0_0_1.zip](01-CRM-Technical/labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip) | Supplied unmanaged starter solution for the instructor-led or supplied-starter path. |
 
 ## Privileges and environment
 
@@ -121,7 +123,9 @@ The supplied practice requests are:
 
 ## Supplied starter path
 
-Lab 2 includes an instructor-provided starter path when the required components and synthetic data are already published in the assigned environment.
+Lab 2 includes a supplied-starter path when the required components and synthetic data are already published in the assigned environment.
+
+Import [CustomerOnboardingExtension_1_0_0_1.zip](01-CRM-Technical/labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip) into the assigned Dev environment only when the instructor directs you to use the starter. The package is the `Customer Onboarding Extension` unmanaged solution, version `1.0.0.1`, with the `d365lab` publisher.
 
 The supplied starter provides:
 
