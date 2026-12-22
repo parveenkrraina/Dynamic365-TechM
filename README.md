@@ -48,7 +48,7 @@ The resulting solution includes:
 | [day1-evidence.csv](01-CRM-Technical/labfiles/starter/day1-evidence.csv) | Evidence log for solution, access, table, view, rule, and validation observations. |
 | [01-start-here.md](01-CRM-Technical/labfiles/starter/01-start-here.md) | Starting-state checks and resume guidance. |
 
-## Prileges and environment
+## Privileges and environment
 
 Before starting, confirm that you have:
 
