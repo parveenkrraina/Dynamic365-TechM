@@ -1,0 +1,7 @@
+component,label,logical_name,type,required_or_default
+Table,Onboarding Request,d365lab_onboardingrequest,Standard Dataverse table,User or team ownership
+Primary column,Request name,d365lab_name,Single line of text,Required
+Lookup,Account,d365lab_account,Lookup to Account (N:1),Business required in training design
+Column,Follow-up required,d365lab_followuprequired,Yes/No,Default No
+Column,Follow-up notes,d365lab_followupnotes,Single line of text (250 characters),Optional in Day 1
+Column,Intake received,d365lab_intakereceived,Yes/No,Default No
