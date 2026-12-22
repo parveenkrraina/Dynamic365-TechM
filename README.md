@@ -47,7 +47,6 @@ The resulting solution includes:
 | [accounts.csv](01-CRM-Technical/labfiles/data/accounts.csv) | Synthetic Account seed containing `Harbor Demo Account`. |
 | [onboarding-requests.csv](01-CRM-Technical/labfiles/data/onboarding-requests.csv) | Guided names and values for the two manual practice requests. |
 | [day1-evidence.csv](01-CRM-Technical/labfiles/starter/day1-evidence.csv) | Evidence log for solution, access, table, view, rule, and validation observations. |
-| [01-start-here.md](01-CRM-Technical/labfiles/starter/01-start-here.md) | Starting-state checks and resume guidance. |
 | [CustomerOnboardingExtension_1_0_0_1.zip](01-CRM-Technical/labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip) | Supplied unmanaged starter solution for the instructor-led or supplied-starter path. |
 
 ## Privileges and environment
