@@ -1,0 +1,364 @@
+---
+lab:
+    title: 'Build the onboarding intake and follow-up form rule'
+    description: 'Connect two onboarding requests to one account and verify form guidance.'
+    level: 200
+    duration: 55
+    islab: true
+    status: 'in-development'
+    targetDate: '2026-12-23'
+    primarytopics:
+        - 'Microsoft Dataverse'
+        - 'Power Apps model-driven apps'
+---
+
+# Build the onboarding intake and follow-up form rule
+
+In this exercise you will build the Account lookup, publish a form and view, activate a form-scoped business rule, and record two test results and one unresolved validation gap. The support coordinator needs one place to see escalations and capture the next step. Build the relational intake and show the notes prompt only when follow-up is required. This produces the Dev work that Day 2 will extend.
+
+This exercise should take approximately **55** minutes to complete.
+
+## Before you start
+
+1. Complete [Lab 1](01-inspect-and-prepare-dev.md).
+2. Use the same Dev solution and assigned maker account.
+
+   - The admin has provided a licensed browser-based lab environment, the publisher and the sample Account.
+
+3. Open the [schema](../../labfiles/starter/schema.csv), [two request inputs](../../labfiles/data/onboarding-requests.csv) and [evidence log](../../labfiles/starter/day1-evidence.csv).
+
+4. Verify that the learner solution has no Onboarding Request table or that a resumed build matches the schema.
+
+   - The starting request count for the two exact test names is zero.
+5. Ask the instructor before removing old rows.
+
+**Suggested pacing**
+
+**Build path (55 minutes).** Allow 15 minutes for table and lookup, 15 for form, views and app, 10 for the business rule, 10 for the two records and blank-notes test, and 5 for the saved queue transition. If publishing runs long, the instructor can pair learners or demonstrate recovery.
+
+## Choose your Lab 2 path
+
+- **Build path:** Start with **Build the onboarding intake**. Continue through **Verify the intake**, then go to **Review your results**.
+- **Supplied-starter path:** Start at **Verify the supplied starter** only if your instructor has provided the published starter. Follow that section’s links to the shared practice tasks.
+
+## Build the onboarding intake
+
+Create the request table and publish the app components.
+
+### Create the request table and Account lookup
+
+Each request needs one accountable customer record and its own follow-up decision.
+
+1. In [Power Apps](https://make.powerapps.com/){:target="_blank"} at `https://make.powerapps.com/`, select assigned Dev and open **Solutions** > **Customer Onboarding Extension**.
+
+2. Select **New** > **Table** > **Set advanced properties** if the table menu offers design choices.
+3. Enter the [table settings](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entities-portal).
+
+   - **Display name** — `Onboarding Request`
+   - **Plural display name** — `Onboarding Requests`
+
+4. Expand **Advanced options** and verify these settings.
+
+   - **Schema name** — prefix `d365lab_` and suffix `onboardingrequest`
+   - **Type** — **Standard**
+   - **Record ownership** — **User or team**
+
+5. On the **Primary column** tab, set **Display name** to `Request name`.
+6. Before the first save, confirm the column name if displayed.
+7. Save the table and open **Columns**.
+8. Verify that the primary column logical name is `d365lab_name`.
+
+> **If the name differs:** Pause before adding other components.
+
+1. Open **Columns** > **New column**.
+2. Enter these values.
+
+   - **Display name** — `Account`
+   - **Data type** — **Lookup**
+   - **Related table** — **Account**
+   - **Required** — **Business required**
+
+3. Verify the lookup logical name is `d365lab_account`, then save.
+4. Open **Relationships** and verify the lookup created a [many-to-one relationship](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-1n-relationships-portal).
+5. Use this relationship for the exercise.
+
+> **Note:** The app normally requires this value. A programmatic write has its own service-side validation boundary. See [column requirement levels](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-field-portal#saving-rows-programmatically-for-required-columns).
+
+1. Under **Columns**, create the following columns.
+2. Check each suffix in **Advanced settings** before saving.
+
+   | Display name | Type | Setting | Suffix |
+   |---|---|---|---|
+   | Follow-up required | Yes/no | Default **No** | `followuprequired` |
+   | Follow-up notes | Single line of text | Optional, maximum 250 characters | `followupnotes` |
+   | Intake received | Yes/no | Default **No** | `intakereceived` |
+
+> **You should see…** `d365lab_onboardingrequest`, the five named columns and one Account N:1 lookup.
+>
+> **If a logical name differs or an organization-owned table was created:** Pause.
+>
+> Have the instructor assess recovery before later code depends on it.
+
+### Publish the form, views and app
+
+Give the coordinator a form for a single request and a filtered queue for the follow-up list.
+
+1. Open **Onboarding Request** > **Forms**.
+2. Open the existing **Main** form (or select **New form** > **Main form** if none exists).
+3. In the [form designer](https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-and-edit-forms), set **Display name** to `Onboarding Intake`.
+4. Add **Request name**, **Account**, **Follow-up required**, **Follow-up notes** and **Intake received** to its main section.
+5. Select **Save and publish**.
+
+6. In the table, open **Views** > **New view**.
+7. Set the name `Requests Requiring Follow-up`.
+8. Add **Request name**, **Account**, **Follow-up required** and **Intake received**.
+9. Select **Edit filters** > **Add** > **Add row**, set **Follow-up required** **Equals** **Yes**, and select **OK**.
+10. Save and publish the [filtered view](https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-edit-view-filters).
+
+11. In the solution, select **New** > **App** > **Model-driven app**.
+12. Enter `Customer Onboarding` and select **Create**.
+13. In the designer select **Add page** > **Dataverse table**, select **Onboarding Request**, keep **Show in navigation**, then select **Add**.
+14. In **Pages**, select the Onboarding Request form.
+15. On the right, confirm **Onboarding Intake** is under **In this app**, or use **…** > **Add**.
+16. Select the Onboarding Requests list page and its **Views** tab.
+17. Include both **Requests Requiring Follow-up** and the generated active requests view.
+18. Check that the broader view can include both active Harbor rows and has no follow-up filter.
+19. Record its exact name.
+20. Follow [manage app forms and views](https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-add-remove-forms-views-dashboards).
+21. Select **Save** and **Publish**, then open the [published app](https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/build-first-model-driven-app) from **Apps** or use **Play** when offered.
+
+> **You should see…** the request page in the published app, the Onboarding Intake form when opening a row and the follow-up view in the selector.
+>
+> **If the form or view is missing:** Verify it is published and included in the app page’s form or view selection, then publish the app again.
+
+### Apply the follow-up rule
+
+Show the notes prompt when the coordinator marks the request for follow-up.
+
+1. In the solution open **Onboarding Request**, then **New** > **Customizations** > **Business rule**.
+2. Use the [form business rule designer guide](https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-business-rules-recommendations-apply-logic-form).
+
+3. Enter the rule name `Show Follow-up Notes`.
+4. Set **Scope** to the specific `Onboarding Intake` form.
+5. Select the existing **Condition** and enter these values.
+
+   - **Field** — **Follow-up required**
+   - **Operator** — **Equals**
+   - **Type** — **Value**
+   - **Value** — **Yes**
+
+6. Select **Apply**.
+
+7. Drag **Set Visibility** to the true branch (check mark).
+8. Select **Follow-up notes** and set visibility to **Yes**.
+9. Select **Apply**.
+10. Repeat on the false branch (cross) with visibility **No**.
+
+11. Select **Validate**, then **Save**.
+12. Close the designer, select the rule in the solution list, and select **Activate**.
+13. Confirm the prompt.
+14. Reopen the published app and try both values on a new unsaved record.
+
+![Microsoft Learn reference showing the condition position in the rule designer.](./Media/rule-condition.png)
+
+*Microsoft Learn reference UI. Your rule names, fields and values come from this exercise.*
+
+> **You should see…** the notes field appears when the value is Yes and hides when it is No.
+>
+> **If neither branch fires:** Check activation, scope, both columns on the form and the form the app is using.
+>
+> Ask the lab administrator to confirm the runtime identity has at least user-scope Read on the Process table.
+>
+> Close and reopen the record after publishing.
+
+## Verify the intake
+
+Use the two practice requests to check the rule and diagnose a missing queue entry.
+
+### Create and verify both practice requests
+
+Check the two inputs before handing your Dev work to Day 2.
+
+1. In the app, open **Onboarding Requests** and select **New**.
+2. Enter the values from the first CSV row.
+
+   - **Request name** — `Harbor Demo Onboarding`
+   - **Account** — `Harbor Demo Account`
+   - **Follow-up required** — **Yes**
+   - **Follow-up notes** — `Confirm revised activation date.`
+   - **Intake received** — **No**
+
+3. Select **Save & Close**.
+
+4. Select **New** and enter the values for the second request.
+
+   - **Request name** — `Harbor Demo Onboarding - Account check`
+   - **Account** — `Harbor Demo Account`
+   - **Follow-up required** — **No**
+   - **Follow-up notes** — leave blank
+   - **Intake received** — **No**
+
+5. Select **Save & Close**.
+6. Reopen each request and verify its Account and notes visibility.
+
+7. Switch to **Requests Requiring Follow-up**.
+8. Confirm the first named record appears and the second is absent.
+9. Record D1-03 through D1-05.
+
+   - If an Account lookup is empty, confirm the seed exists and your runtime identity can read and associate it.
+
+10. In isolated Dev, temporarily clear the notes on the original Yes request and save as the Day 1 gap check.
+
+    - The visibility rule permits the save.
+
+    - If the save is already blocked, record the error and ask the instructor which rule or baseline is active.
+11. Restore `Confirm revised activation date.` and save.
+12. Check both receipts remain **No** and record D1-06.
+
+> **You should see…** two linked requests, exactly one of those two in the review view, a restored note on the Yes row, and both receipts **No**.
+>
+> **If a duplicate exists:** Flag it for the instructor and use the row identifiers you captured for the evidence comparison.
+
+### Diagnose the missing queue entry
+
+A coordinator says the Account check request is missing. Use the same two rows to distinguish a filter result, a visibility rule and access. Allow 5 minutes within the lab for this check.
+
+1. In the published **Customer Onboarding** app, open **Requests Requiring Follow-up**.
+2. Search for `Harbor Demo Onboarding - Account check`.
+
+   - It should be absent with **Follow-up required** set to No.
+
+3. Switch to the broader active requests view you verified while publishing and search for the same record under the same maker or approved runtime identity.
+4. Open the row and verify the **Account**.
+
+   - If it is also absent here, check identity, environment, exact name and view criteria with the instructor before drawing a conclusion about access.
+
+5. Keep the Account check request open.
+6. Change **Follow-up required** to **Yes** without saving.
+7. Confirm the notes field appears.
+8. Change it back to **No**, confirm the field hides and close the form without saving unnecessary edits.
+
+9. Record D1-09.
+10. Describe how you would test a separate access issue by opening the same view and row under the approved comparison identity, as in Lab 1.
+
+> **You should see…** the No request in the broader view and outside the follow-up view.
+>
+> The rule changes field visibility on the form.
+>
+> **If either observation differs from the prediction:** Record the exact app, view, form and identity before correcting the configuration.
+
+### Save and reverse a queue transition
+
+Use the learner-created `Harbor Demo Onboarding - Account check` request. Apply a real workflow change, then restore the original state so the next learner or session starts from the expected baseline.
+
+1. In **Active Onboarding Requests**, open the Account check request.
+2. Confirm **Follow-up required** is **No**, and record whether the notes field is shown.
+
+3. Set **Follow-up required** to **Yes**.
+4. Confirm the notes field appears.
+5. Enter `Temporary follow-up for queue verification.` in **Follow-up notes**, select **Save & Close**, and refresh **Requests Requiring Follow-up**.
+6. Verify that both practice requests now appear.
+
+7. Reopen the Account check request.
+8. While notes are visible, clear the temporary note.
+9. Set **Follow-up required** back to **No**, then select **Save & Close**.
+10. Refresh the follow-up view and confirm the Account check request is absent.
+11. Switch to the active view and verify that the row still exists and remains linked to the same account.
+
+12. Record **D1-11** with the before, after and restored results.
+
+    - If the result differs, record the saved value and active view name before changing any configuration.
+
+> **You should see…** the same request move into the queue and back out while the account link remains intact.
+>
+> The initial Yes request should still appear in the queue.
+
+## Verify the supplied starter
+
+Use this path when the starter already exists in the assigned environment.
+
+> **Pacing for the supplied starter.** Use this as an alternative to building the components. Spend up to 10 minutes inspecting the app, form, rule and two views, 15 on the load and reset checks, 15 on the manual record and queue exercises, and 15 on comparing evidence and diagnosing a failed check. Use [Create and verify both practice requests](#create-and-verify-both-practice-requests) and [Save and reverse a queue transition](#save-and-reverse-a-queue-transition) for the manual work.
+
+### Load, review and reset synthetic data
+
+Use this walkthrough when the instructor has already imported the starter into your allocated environment. The build exercises above apply when you are creating the components yourself.
+
+1. Open **Customer Onboarding** > **Onboarding Requests**.
+2. Select **Active Onboarding Requests**.
+3. On the command bar, select **Load Sample Data**.
+4. Select **Refresh** if the rows do not appear immediately.
+
+5. Verify that each marked request appears exactly once.
+
+   - `[D365LAB SEED 01] Harbor Follow-up`
+   - `[D365LAB SEED 02] Harbor Standard`
+
+6. Select **Load Sample Data** again.
+7. Confirm that each marked request still appears once.
+
+   ![Dev after loading the two marked synthetic requests.](./Media/dev-loaded-grid.jpg)
+
+8. Switch to **Requests Requiring Follow-up**.
+9. Confirm that only the first marked row appears.
+
+   ![Dev follow-up queue with only the Yes request.](./Media/dev-follow-up-view.jpg)
+10. Open that row and check the form.
+
+    - **Account** — `Harbor Demo Account`
+    - **Follow-up required** — **Yes**
+    - **Follow-up notes** — visible
+
+11. Return to **Active Onboarding Requests** and open the Standard row.
+12. Verify that **Follow-up required** is **No** and the notes field is hidden.
+
+13. Return to the grid.
+14. Select **Reset Lab Data**, then **Cancel**.
+15. Verify that both marked rows are still present.
+16. Select **Reset Lab Data** again and choose **Delete lab requests**.
+17. Select **Refresh** on the grid.
+18. Verify that both marked requests are gone and `Harbor Demo Account` remains.
+
+19. Use the seeded rows for this walkthrough.
+20. Use the original exercise records for edits such as testing a blank note.
+21. Keep the exact seed names and note values intact until reset.
+22. Changed markers and manually created rows are outside this reset.
+
+> **You should see…** two requests in the active view, one in the follow-up view and zero marked requests after confirming reset and refreshing.
+>
+> **If the counts differ:** Preserve the evidence and ask the instructor to check the seed values and permissions.
+
+## Optional: Check what reset leaves behind
+
+Do this check when time permits in the supplied-starter path. Use only your isolated environment.
+
+1. Run **Load Sample Data**.
+2. In **Active Onboarding Requests**, select **New** and create `Harbor Manual Control` linked to `Harbor Demo Account`.
+3. Set **Follow-up required** and **Intake received** to **No**.
+4. Use **Save & Close**.
+
+5. Run **Reset Lab Data**, choose **Delete lab requests**, then refresh **Active Onboarding Requests**.
+6. Check that both marked seed requests are gone while `Harbor Manual Control` remains.
+
+7. Record **D1-12** with the three row observations.
+8. Keep the manually created control for instructor review and follow the approved lab cleanup process.
+
+   - Do not repurpose a marked seed request as your control.
+
+> **You should see…** two removed seed rows and one retained manual control.
+>
+> **If any observation differs:** Do not repeat reset.
+>
+> Capture the row names and tell the instructor.
+
+## Review your results
+
+You built the request model and the coordinator’s app, tested both visibility branches and identified the remaining receipt and save-validation gaps. Day 2 adds the receipt flow and JavaScript on the same form.
+
+## Clean up
+
+1. Close unsaved test records without creating extra rows.
+2. Ensure the original notes have been restored.
+
+3. Keep the solution, published rule, app and two seed requests for Day 2.
+4. Confirm the supplied Account and the sample solution are still available.
+5. The lab administrator runs any environment reset after evidence is approved.
