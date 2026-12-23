@@ -12,58 +12,68 @@ previous_lab: /Instructions/Labs/04-validate-onboarding-form.md
 
 # Compare form and API write outcomes
 
-An approved integration will eventually update Harbor requests. Compare a form save with a direct Dataverse update, then specify what Day 3 must enforce.
+**Day 2 final exercise · 35 minutes**
 
-In this challenge, you will:
+Harbor’s activation date has moved. The coordinator sets **Follow-up required** to **Yes** so the request appears in the follow-up queue. The note tells the next coordinator what to do. If the note is blank, the next coordinator can find the request but has no next action.
 
-- Predict whether each path evaluates the form handler.
-- Use one disposable record for both tests.
-- Verify the persisted outcome, restore the original note and propose Day 3 acceptance tests.
-
-Allow **35 minutes**. Spend 8 minutes preparing and predicting, 12 comparing writes, 8 diagnosing and restoring, and 7 on the handoff.
+In Lab 4, JavaScript stopped the published form from saving a request with **Yes** and blank notes. Harbor also plans to let an integration update requests directly in Dataverse. In this exercise, you will attempt the same change on the same synthetic request through the form and through the API, check what Dataverse saved, and restore the original note. The result tells you what Day 3 must enforce.
 
 ## Before you start
 
-If this is your first Day 2 activity, follow [Set up your Day 2 Dev baseline](../../labfiles/starter/02-start-here.md). The supplied unmanaged solution ZIP is in `labfiles/starter`.
-
-Complete [Lab 4 — Attach and publish the library](04-validate-onboarding-form.md#attach-and-publish-the-library) and [Prove the behaviour in the app](04-validate-onboarding-form.md#prove-the-behaviour-in-the-app). Verify the Yes-plus-blank save is blocked on the published form before proceeding. Complete the form rejection check on the disposable control below before attempting the API comparison. Review [starting state](../../labfiles/starter/02-start-here.md) and have a plain-text editor ready. The comparison uses the signed-in browser identity's approved Dataverse access on an isolated Dev record. Use the instructor-led route if developer tools or API testing are restricted. Tell the instructor if the comparison is unavailable.
+- Use your assigned **Dev** sandbox and the published **Customer Onboarding** app. If you are joining on Day 2, start with the [Dev baseline check](../../labfiles/starter/02-start-here.md#confirm-the-data-and-access).
+- Complete [Lab 4 — Prove the behaviour in the app](04-validate-onboarding-form.md#prove-the-behaviour-in-the-app). The published form should reject a save with **Follow-up required** set to **Yes** and blank notes.
+- Use Edge or Chrome and a plain-text editor. Use the [instructor-led comparison](#use-the-instructor-led-connector-comparison-when-needed) if Console execution is unavailable or unapproved.
 
 ## Establish a controlled baseline
 
-1. In the same assigned Dev and published **Customer Onboarding** app from Lab 4, create this separate disposable record:
+Create one synthetic request for both tests.
 
-   - **Request name** — `Harbor D2 API Control`
-   - **Account** — `Harbor Demo Account`
-   - **Follow-up required** — **Yes**
-   - **Follow-up notes** — `Restore this API control note.`
-   - **Intake received** — **No** on create
+1. In **Customer Onboarding**, open **Onboarding Requests** and select **New**.
+2. Enter these values:
 
-2. Save and reopen the request. Verify Yes and the valid note persisted. Follow [Capture an onboarding request row ID](02-build-the-onboarding-intake.md#capture-an-onboarding-request-row-id) while `Harbor D2 API Control` is open. Keep the GUID without braces for the script and the instructor-led fallback.
-3. Predict the result of trying to clear the notes in the form and through the API under the Day 2 baseline.
-4. Clear notes on the control in the form and try **Save**. Record feedback and verify from a separate tab that the original note persisted.
-5. Discard the unsaved form edit and reopen the control. Keep the record closed to other editors during the API comparison.
+   | Field | Value |
+   |---|---|
+   | **Request name** | `Harbor D2 API Control` |
+   | **Account** | `Harbor Demo Account` |
+   | **Follow-up required** | **Yes** |
+   | **Follow-up notes** | `Restore this API control note.` |
+   | **Intake received** | **No** when creating the row |
 
-> **You should see…** the normal form rejects the invalid change and the original note stays persisted. If the form allows the save, restore the note and investigate the Lab 4 setup before this comparison.
+3. Select **Save**, then reopen the request from the list. Confirm **Request name**, **Account**, **Follow-up required**, and the original note. If the Lab 3 flow sets **Intake received** to **Yes**, leave it as it is.
+4. With the saved form open, press **Ctrl+L**. Find `pagetype=entityrecord` and the separate `id=` query parameter. Copy only the value after `id=` up to the next `&` or the end of the URL. Leave the `appid` value in the URL.
+5. Remove the outer braces if present, including encoded braces `%7B` and `%7D`. Keep all hyphens. The GUID has five groups of 8-4-4-4-12 characters. If the URL still shows the grid or a dialog, open the saved row in the main app page. If you cannot identify the row ID, ask the instructor to confirm it before continuing.
+
+> **You should see…** one saved test request with **Yes** and the original note. Keep its row ID for the API or connector test.
+
+## Try the same change through the form
+
+1. On `Harbor D2 API Control`, keep **Follow-up required** set to **Yes**.
+2. Clear **Follow-up notes** and select **Save**.
+3. Check for the validation message. In a separate app tab, reopen the same request from the list and check that the original note still appears.
+4. Discard the unsaved edit in the first tab. Keep the fresh form open for the API test and use only one editor for this record.
+
+> **You should see…** the form rejects the save and the original note remains in Dataverse. If the blank note persisted, restore the original note and complete the [Lab 4 form check](04-validate-onboarding-form.md#prove-the-behaviour-in-the-app) before continuing.
 
 ## Compare the API outcome and restore the record
 
-Use the saved GUID and rejected form outcome from **Establish a controlled baseline** above. If the form save was accepted, restore the note and finish [Lab 4 — Prove the behaviour in the app](04-validate-onboarding-form.md#prove-the-behaviour-in-the-app) before continuing.
+1. In the fresh app tab, press **F12** and open **Console**. Enter `typeof Xrm !== "undefined" && Boolean(Xrm.WebApi && Xrm.Utility)`. Continue if it returns `true` and the instructor has approved Console execution. Otherwise use the [instructor-led comparison](#use-the-instructor-led-connector-comparison-when-needed).
+2. In the same Console, enter `Xrm.Utility.getGlobalContext().getClientUrl()`. Check that the result matches your assigned Dev URL. Copy the base URL exactly as returned, without surrounding quotation marks. Use the returned URL rather than the form URL with its path and query parameters.
+3. In the local `Day02-Harbor` folder, create a plain-text file named `compare-api-update.js`. Paste the [complete comparison script](#create-the-comparison-file). Replace only the placeholder text inside the double quotes:
 
-1. Keep the saved synthetic control open in the assigned Dev app. Open Edge or Chrome Developer Tools with **F12**, then select **Console**. Enter `typeof Xrm !== "undefined" && Boolean(Xrm.WebApi)`. Continue on the direct route only if it returns `true` in the approved app context. Otherwise use [the instructor-led connector comparison](#use-the-instructor-led-connector-comparison-when-needed).
-2. Create a blank plain-text file in your local `Day02-Harbor` folder. Paste the complete script from [Create the comparison file](#create-the-comparison-file), then replace both marked values and save as `compare-api-update.js` in UTF-8. Reopen the file to check that the extension is `.js`.
+   | Variable | Placeholder | Value |
+   |---|---|---|
+   | `expectedDevUrl` | `REPLACE_WITH_ASSIGNED_DEV_ORG_URL` | Base URL from step 2 |
+   | `rowId` | `REPLACE_WITH_API_CONTROL_ROW_GUID` | Row GUID from [Establish a controlled baseline](#establish-a-controlled-baseline), without braces |
 
-   - `REPLACE_WITH_ASSIGNED_DEV_ORG_URL` — in the same Console, enter `Xrm.Utility.getGlobalContext().getClientUrl()`. Check that the returned base URL is your assigned Dev URL. Inside the double quotes of the `expectedDevUrl` declaration, replace only the placeholder text with that returned URL.
-   - `REPLACE_WITH_API_CONTROL_ROW_GUID` — inside the double quotes of the `rowId` declaration, replace only the placeholder text with the GUID copied from `Harbor D2 API Control`. Save and confirm that neither placeholder remains.
+4. Save as UTF-8 and confirm the filename ends in `.js`. Copy the full file contents into the **Console** of the same Dev app tab and press **Enter**. If the browser or organization blocks execution, use the [instructor-led comparison](#use-the-instructor-led-connector-comparison-when-needed).
+5. Check the result. If `invalidStatePersisted` is `true`, the API saved **Yes** with blank notes. If the script reports an error, check whether the write was denied or the test could not complete. Ask the instructor to help interpret the result.
+6. Reopen the test request. Verify **Follow-up required** is **Yes**, **Follow-up notes** is `Restore this API control note.`, and **Account** is unchanged. If the note differs, restore it in the form, save, and reopen the row. Tell the instructor immediately if restoration fails.
 
-3. With instructor authorization, copy the reviewed contents of your saved file into **Console** in the verified app tab and press **Enter**. If the browser or organization blocks console execution, use [the instructor-led connector comparison](#use-the-instructor-led-connector-comparison-when-needed). The script checks the environment and exact named record, tries the update, reads the persisted value and restores the original note in its cleanup block.
-4. Check the outcome in the Console. An existing server rule, permission failure or other platform behavior can change the result.
-5. Reopen the control in the app. Verify **Follow-up required** is still **Yes**, **Follow-up notes** is `Restore this API control note.`, and the Account remains unchanged. If cleanup did not finish, restore the original note from a fresh form and verify. Escalate any failed restore immediately.
-
-> **You should see…** a comparison of two write paths and a valid restored control. A form handler is invoked by its registered form event. If the API write is rejected, capture the actual reason or route it to the instructor for diagnosis.
+> **You should see…** a comparison of the same change through two paths and a verified, restored test row.
 
 ## Create the comparison file
 
-Copy this complete block into the local `compare-api-update.js` file. Substitute the assigned Dev URL and disposable control GUID before use. Return to step 3 of **Compare the API outcome and restore the record**.
+Use this complete script in step 3 of [Compare the API outcome and restore the record](#compare-the-api-outcome-and-restore-the-record).
 
 ~~~javascript
 /*
@@ -125,28 +135,25 @@ Copy this complete block into the local `compare-api-update.js` file. Substitute
 
 ## Use the instructor-led connector comparison when needed
 
-1. Ask the instructor to run the one-off Dataverse **Update a row** action scoped to the exact Dev control row. Observe the cleared note in a fresh form while **Follow-up required** stays **Yes**.
-2. Watch the instructor restore the original note and verify it after reload. Record the connector outcome separately from a direct `Xrm.WebApi` caller test.
-3. Use **Instructor-observed** if the instructor performed the run. Mark the direct caller route **Blocked** if browser or organization policies prevent it.
+1. Give the instructor the row ID of `Harbor D2 API Control` in your assigned Dev environment. The instructor uses **Microsoft Dataverse** > **Update a row**, sets **Table name** to **Onboarding Requests**, pastes the GUID into **Row ID**, and clears **Follow-up notes** with the expression `json('null')`.
+2. Reopen the same request and check whether the note was cleared while **Follow-up required** stayed **Yes**. If the update was rejected, check the error with the instructor.
+3. Watch the instructor restore `Restore this API control note.`. Reopen the request and verify that the original note is saved.
 
-   <img src="../../labfiles/media/api-run-history.jpg" alt="Dev history for the instructor’s one-off Dataverse connector comparison." width="538" style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
+![Dev run history for the instructor-led connector comparison](../../labfiles/media/api-run-history.jpg)
 
 ## Define the Day 3 acceptance evidence
 
-1. Compare the form result and the API result, then verify that the original note was restored.
-2. Specify two future negative cases, a Yes-plus-blank create and an update that clears a saved Yes row's notes.
-3. Specify one valid case and how to check persisted state after rejection.
-4. State which outcome depends on authorization or server-side validation, and give one reason the receipt flow cannot serve as the synchronous validator.
-5. Discuss your results and proposed Day 3 checks with the instructor.
+1. Explain what happened to the form save and what happened to the API or connector write.
+2. For Day 3, test both an attempted create with **Yes** and blank notes and an update that clears the note on an existing **Yes** request. Both should be rejected through the form and the API. After a rejected update, reopen the row and verify that the original note is still there.
+3. Confirm that **Yes** with valid notes still saves through both paths.
 
 ## Summary
 
-Day 2 adds post-create receipt and feedback on the intake form. Day 3 will add validation during Dataverse writes so the integration path follows the same rule.
+Lab 4 added feedback and validation to the published form. Lab 5 tested whether the same invalid change can persist through a direct Dataverse write. Day 3 adds validation on the Dataverse write so the requirement applies to both paths.
 
 ## Clean up
 
-1. Close developer tools and leave the control in its verified valid state.
-2. Preserve the Dev solution and the two Day 1 records. Reset only through the assigned lab administrator.
-3. Confirm that the control still has valid notes and that the shared Account remains available.
+1. Close developer tools and leave the test row with its original valid note.
+2. Keep the Dev solution, the Day 1 practice requests, and the shared Account for the next session.
 
-[Microsoft Learn: getClientUrl](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-utility/getglobalcontext/getclienturl) · [Microsoft Learn: Xrm.WebApi updateRecord](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi/updaterecord) · [retrieveRecord](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi/retrieverecord)
+[Microsoft Learn — Record URL parameters](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/open-forms-views-dialogs-reports-url) · [Get the client URL](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-utility/getglobalcontext/getclienturl) · [Update a record](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi/updaterecord) · [Retrieve a record](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi/retrieverecord)
