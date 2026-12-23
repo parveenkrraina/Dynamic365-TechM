@@ -54,6 +54,10 @@ Use one synthetic request for both tests. In **Active Onboarding Requests**, sea
 
 > **You should see…** the form rejects the save and the original note remains in Dataverse. If the blank note persisted, restore the original note in the fresh tab, select **Save**, then reload and confirm it persisted. Stop before running the API or connector comparison. In Dev, review [Lab 4 — Attach and publish the library](04-validate-onboarding-form.md#attach-and-publish-the-library). Check the enabled form **On Save** binding, `CustomerOnboarding.onSave`, the execution-context checkbox, and the published library. Rerun the form check and continue only after the fresh tab still shows the original note.
 
+![The Dev form displays the validation message and the request remains Unsaved.](../../labfiles/media/lab5-blank-note-save-blocked.svg)
+
+If the designer reports **Offline** during **Save and publish**, retry publication before reopening the app. Under **Events** > **On Save**, select `CustomerOnboarding.onSave`. The `CustomerOnboarding.onChange` function can show the same banner without cancelling the save. Keep **Enabled** and **Pass execution context as first parameter** selected. Confirm the saved value from a fresh record tab.
+
 ## Compare the API outcome and restore the record
 
 1. In the fresh app tab, press **F12** and open **Console**. Enter `typeof Xrm !== "undefined" && Boolean(Xrm.WebApi && Xrm.Utility)`. Continue if it returns `true` and the instructor has approved Console execution. Otherwise use the [instructor-led comparison](#use-the-instructor-led-connector-comparison-when-needed).
