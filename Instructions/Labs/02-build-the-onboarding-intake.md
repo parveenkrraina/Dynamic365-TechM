@@ -16,9 +16,11 @@ next_lab: /Instructions/Labs/03-record-intake-receipt.md
 
 # Build the onboarding intake and follow-up form rule
 
-In this exercise you will build the Account lookup, publish a form and view, activate a form-scoped business rule, and record two test results and one unresolved validation gap. The support coordinator needs one place to see escalations and capture the next step. Build the relational intake and show the notes prompt only when follow-up is required. This produces the Dev work that Day 2 will extend.
+**Day 1 · 55 minutes**
 
-This exercise should take approximately **55** minutes to complete.
+The Harbor coordinator needs to link the escalated request to the right account and give the next coordinator a place to find pending follow-up. Build or verify that intake in the Dev solution you prepared in Lab 1.
+
+In this exercise, you will use one Account and two requests to prove that the follow-up view shows the right rows and that the form shows notes when follow-up is required. You will also test whether the visible notes field can still be left blank. That result gives Lab 4 a concrete problem to solve.
 
 ## Before you start
 
@@ -50,6 +52,8 @@ This exercise should take approximately **55** minutes to complete.
 Create the request table and publish the app components.
 
 ### Create the request table and Account lookup
+
+Connect each onboarding request to the Account it belongs to.
 
 Each request needs one accountable customer record and its own follow-up decision.
 
@@ -105,6 +109,8 @@ Each request needs one accountable customer record and its own follow-up decisio
 
 ### Publish the form, views and app
 
+Give the coordinator a place to open the request and a queue for requests that need follow-up.
+
 Give the coordinator a form for a single request and a filtered queue for the follow-up list.
 
 1. In the assigned Dev solution, select **Objects** > **Tables** > **Onboarding Request** > **Forms**.
@@ -136,6 +142,8 @@ Give the coordinator a form for a single request and a filtered queue for the fo
 > **If the form or view is missing:** Verify it is published and included in the app page’s form or view selection, then publish the app again.
 
 ### Apply the follow-up rule
+
+Show the notes field when the coordinator selects **Yes**.
 
 Show the notes prompt when the coordinator marks the request for follow-up.
 
@@ -183,6 +191,8 @@ Use the two practice requests to check the rule and diagnose a missing queue ent
 
 ### Create and verify both practice requests
 
+Use one **Yes** request and one **No** request so you can see which row the follow-up view includes.
+
 Check the two inputs before handing your Dev work to Day 2.
 
 1. In the app, open **Onboarding Requests** and select **New**.
@@ -224,6 +234,19 @@ Check the two inputs before handing your Dev work to Day 2.
 > **You should see…** two linked requests, exactly one of those two in the review view, a restored note on the Yes row, and both receipts **No**.
 >
 > **If a duplicate exists:** Flag it for the instructor and use the row identifiers you captured to distinguish the two saved rows.
+
+### Capture an onboarding request row ID
+
+Use this check to distinguish two requests and to match the saved receipt row to its flow run in Lab 3.
+
+1. In the published **Customer Onboarding** app in assigned **Dev**, open **Onboarding Requests** and select the saved request named in the current task. Check **Request name** and **Account** on the form.
+2. Press **Ctrl+L**. Find `pagetype=entityrecord` and the separate `id=` query parameter. Copy only the value after `id=` up to the next `&` or the end of the URL. The `appid` parameter identifies the app.
+3. Remove the outer braces if present, including `%7B` and `%7D`. Keep all hyphens. The GUID has five groups of 8-4-4-4-12 characters.
+4. If the URL shows only the list or a dialog, reopen the saved row in the main app page. If the row ID remains unclear, ask the instructor to confirm it before proceeding.
+
+> **You should see…** one GUID for the saved row. Capture each row separately, even when the requests share an Account.
+
+[Microsoft Learn — Record URL parameters](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/open-forms-views-dialogs-reports-url)
 
 ### Diagnose the missing queue entry
 
