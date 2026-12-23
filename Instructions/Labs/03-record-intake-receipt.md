@@ -13,25 +13,23 @@ next_lab: /Instructions/Labs/04-validate-onboarding-form.md
 
 # Record intake receipt in Dataverse
 
-The Harbor coordinator can see the intake but has no automatic receipt flag. Build the follow-up operation that marks a newly saved request as received.
+**Day 2 · 25 minutes**
 
-In this exercise, you will:
+Harbor’s coordinator can now save a request and find it in the follow-up view. The team still needs a Dataverse flag that shows the system processed the new intake.
 
-- Configure a Dataverse Added trigger inside the Day 1 solution.
-- Update the new row with its actual row ID.
-- Compare a create run with an ordinary edit and diagnose a delayed receipt.
-
-Allow **25 minutes**. Use 4 minutes for preflight, 11 for build, and 10 for testing and verification.
+In this exercise, you will add a receipt flow to the existing solution. You will create one request, match that request’s row ID to the flow run and verify that **Intake received** changes to **Yes**. Then you will edit the same request to check that an ordinary edit does not trigger the Added flow.
 
 ## Before you start
 
 If this is your first Day 2 activity, follow [Set up your Day 2 Dev baseline](../../labfiles/starter/02-start-here.md). The supplied unmanaged solution ZIP is in `labfiles/starter`.
 
-Review the [starting state](../../labfiles/starter/02-start-here.md). Open [Power Automate](https://make.powerautomate.com/), [Power Apps](https://make.powerapps.com/). Confirm the approved Microsoft Dataverse connection, scope and record ownership. In an individual allocation use **User** for rows owned by the connection user. Use a broader scope only if explicitly assigned by the instructor and supported by the approved connection's access.
+Review the [starting state](../../labfiles/starter/02-start-here.md). Open [Power Automate](https://make.powerautomate.com/) and [Power Apps](https://make.powerapps.com/). Confirm the approved Microsoft Dataverse connection, scope and record ownership. In an individual allocation use **User** for rows owned by the connection user. Use a broader scope only if explicitly assigned by the instructor and supported by the approved connection's access.
 
 **Required from Day 1:** Verify the unmanaged Dev solution from [Lab 1 — Create and verify the unmanaged solution](01-inspect-and-prepare-dev.md#create-and-verify-the-unmanaged-solution). Verify the published app, request table, Account lookup and **Intake received** column from [Lab 2 — Create the request table and Account lookup](02-build-the-onboarding-intake.md#create-the-request-table-and-account-lookup) and [Publish the form, views and app](02-build-the-onboarding-intake.md#publish-the-form-views-and-app). If you missed Day 1, follow the [Day 2 import and baseline checks](../../labfiles/starter/02-start-here.md#confirm-the-data-and-access) before creating the flow. An imported baseline needs its synthetic Account provisioned separately.
 
 ## Create a solution-aware receipt flow
+
+Update the same row that started the flow. The trigger supplies the ID automatically, so you do not paste a test GUID into the receipt action.
 
 1. In **Power Automate**, select the assigned Dev environment.
 2. Select **Solutions** > **Customer Onboarding Extension**.
@@ -70,6 +68,8 @@ Review the [starting state](../../labfiles/starter/02-start-here.md). Open [Powe
 
 ## Verify the primary ID column and bind it
 
+Use this fallback only if the trigger’s row ID token is missing or ambiguous, then continue to the create-and-edit check.
+
 1. In the published **Customer Onboarding** app in assigned Dev, open a saved synthetic request. In an approved app browser context, open **Developer Tools** > **Console** and evaluate `Xrm.Utility.getGlobalContext().getClientUrl()`. Copy the returned base URL without its surrounding quotes or final slash. If Console use is blocked, ask the instructor to provide the verified base URL for your assigned Dev environment.
 2. In a new tab, append `/api/data/v9.2/EntityDefinitions(LogicalName='d365lab_onboardingrequest')?$select=LogicalName,PrimaryIdAttribute` to that URL and open the resulting address with your assigned account. Read the value next to `PrimaryIdAttribute`. The course schema expects `d365lab_onboardingrequestid`. If the value differs, or the request fails, stop and check the selected environment and solution with the instructor.
 3. In **Update a row**, select **Row ID** and open the expression editor (**fx** in the new designer or the **Expression** tab in the classic designer). Enter `triggerOutputs()?['body/d365lab_onboardingrequestid']` without an initial `@`. Confirm the expression and save. Continue at [Verify a create and compare an edit](#verify-a-create-and-compare-an-edit).
@@ -79,6 +79,8 @@ Review the [starting state](../../labfiles/starter/02-start-here.md). Open [Powe
 [Microsoft Learn — Query table definitions](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/query-metadata-web-api) · [Update a row](https://learn.microsoft.com/en-us/power-automate/dataverse/update)
 
 ## Verify a create and compare an edit
+
+Use the row ID to prove that the successful flow run belongs to your request. Then check whether editing the request created another run.
 
 1. In **Customer Onboarding** > **Onboarding Requests**, select **New**.
 2. Create a fresh record.
