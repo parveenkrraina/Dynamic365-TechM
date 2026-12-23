@@ -39,7 +39,7 @@ Use the supplied sample to identify components and compare access.
 
 1. Sign in to [Power Apps](https://make.powerapps.com/) and select your assigned **QA** sandbox.
 2. In **Solutions**, check for **Customer Onboarding Extension**. If managed **1.0.0.2** is already installed, go to step 6. If an unmanaged copy or unexpected version exists, pause and ask the instructor to confirm your allocation.
-3. If assigned to import, select **Import solution** > **Browse**. Select **CustomerOnboardingExtension_1_0_0_2_managed.zip** from the participant bundle. In shared QA, the instructor or designated importer imports once. If you are not the designated importer, wait for confirmation, then go to step 6.
+3. If assigned to import, select **Import solution** > **Browse**. Select [CustomerOnboardingExtension_1_0_0_2_managed.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_2_managed.zip) from the [starter folder](../../labfiles/starter/). In shared QA, the instructor or designated importer imports once. If you are not the designated importer, wait for confirmation, then go to step 6.
 4. Select **Next**. Verify **QA**, solution **CustomerOnboardingExtension**, type **Managed** and version **1.0.0.2**. Select **Import**.
 5. Wait for **Success**. If import fails, record the error and ask the instructor before retrying.
 6. Open **Solutions** > **Managed** > **Customer Onboarding Extension** > **Objects** > **Apps**. On **Customer Onboarding**, choose **More commands** (**…**) > **Play**.

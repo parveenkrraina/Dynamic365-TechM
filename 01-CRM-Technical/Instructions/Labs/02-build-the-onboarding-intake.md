@@ -49,7 +49,7 @@ Create the request table and publish the app components.
 
 Each request needs one accountable customer record and its own follow-up decision.
 
-1. In [Power Apps](https://make.powerapps.com/){:target="_blank"} at `https://make.powerapps.com/`, select assigned Dev and open **Solutions** > **Customer Onboarding Extension**.
+1. In [Power Apps](https://make.powerapps.com/) at `https://make.powerapps.com/`, select assigned Dev and open **Solutions** > **Customer Onboarding Extension**.
 
 2. Select **New** > **Table** > **Set advanced properties** if the table menu offers design choices.
 3. Enter the [table settings](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entities-portal).
@@ -275,7 +275,7 @@ Use the learner-created `Harbor Demo Onboarding - Account check` request. Apply 
 
 ## Verify the supplied starter
 
-Use this path after Lab 1 when the instructor has assigned the supplied starter. If it has been pre-imported, verify the app and table in your assigned Dev solution and proceed to the walkthrough. If the instructor directs you to import it, use **Solutions** > **Import solution** in assigned Dev and select the unmanaged `CustomerOnboardingExtension_1_0_0_1.zip` from the extracted participant bundle. Wait for **Success** in solution history, then open **Customer Onboarding Extension**. Confirm the app and request table are present. If **Play** is unavailable or changes are still in draft after the unmanaged import, have the instructor verify publication, publish the solution in the assigned Dev allocation, then retry. Use the build path if the instructor asks you to create these components yourself.
+Use this path after Lab 1 when the instructor has assigned the supplied starter. If it has been pre-imported, verify the app and table in your assigned Dev solution and proceed to the walkthrough. If the instructor directs you to import it, use **Solutions** > **Import solution** in assigned Dev and select the unmanaged [CustomerOnboardingExtension_1_0_0_1.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip) from the [starter folder](../../labfiles/starter/). Wait for **Success** in solution history, then open **Customer Onboarding Extension**. Confirm the app and request table are present. If **Play** is unavailable or changes are still in draft after the unmanaged import, have the instructor verify publication, publish the solution in the assigned Dev allocation, then retry. Use the build path if the instructor asks you to create these components yourself.
 
 > **Pacing for the supplied starter.** Use this as an alternative to building the components. Spend up to 10 minutes inspecting the app, form, rule and two views, 15 on the load and reset checks, 15 on the manual record and queue exercises, and 15 on comparing evidence and diagnosing a failed check. Use [Create and verify both practice requests](#create-and-verify-both-practice-requests) and [Save and reverse a queue transition](#save-and-reverse-a-queue-transition) for the manual work.
 
