@@ -1,41 +1,25 @@
 # Dynamics 365 CRM Technical Development
 
-Work through a fictional customer onboarding escalation as Harbor’s activation date moves. Build an extension with Dataverse, a model-driven app and Power Automate, then validate it across form and API boundaries.
-
-**Course navigation:** [Start Lab 1](Instructions/Labs/01-inspect-and-prepare-dev.md) · [Day 1 setup](labfiles/starter/01-start-here.md) · [Day 2 baseline](labfiles/starter/02-start-here.md) · [Schema](labfiles/starter/schema.csv)
+Harbor’s activation date has moved. The support team needs to capture the request, see who needs follow-up and preserve the next action when records are updated through the app or by an integration. Across the course, you’ll build one onboarding extension using Dataverse, a model-driven app and Power Automate. Later sessions extend the same solution with server-side validation, access checks and deployment to QA.
 
 ## Before you begin
 
-| Resource | Purpose |
-|---|---|
-| [Harbor case study](labfiles/starter/D365_CRMTECH_Harbor_Case_Study_v1.0.docx) | Review the scenario and exercise goals |
-| [Day 1 starting state](labfiles/starter/01-start-here.md) | Confirm environment, publisher and access |
-| [Day 2 Dev baseline](labfiles/starter/02-start-here.md) | Verify or restore the continuing Dev build |
-| [Schema reference](labfiles/starter/schema.csv) | Check logical names and agreed metadata |
-
-Use your assigned **QA** environment for managed sample inspection and your assigned **Dev** sandbox for development. If you’re joining at Lab 3, complete the [Dev baseline check](labfiles/starter/02-start-here.md#confirm-the-data-and-access) first.
+Read the [Harbor case study](labfiles/starter/D365_CRMTECH_Harbor_Case_Study_v1.0.pdf) and complete the [starting-state checks](labfiles/starter/01-start-here.md). Use your assigned **QA** environment for managed sample inspection and your assigned **Dev** sandbox for the learner build. If you are joining at Lab 3, start with the [Dev baseline check](labfiles/starter/02-start-here.md#confirm-the-data-and-access).
 
 ## Lab navigation
 
-| Lab | Topic | Duration |
+| Lab | What you will verify | Time |
 |---|---|---:|
-| [Lab 1 — Inspect the sample and prepare Dev](Instructions/Labs/01-inspect-and-prepare-dev.md) | Inspect the managed sample and create the unmanaged solution | 50 min |
-| [Lab 2 — Build the onboarding intake](Instructions/Labs/02-build-the-onboarding-intake.md) | Create the table, lookup, form, views and business rule | 55 min |
-| [Lab 3 — Record intake receipt](Instructions/Labs/03-record-intake-receipt.md) | Build and verify the solution-aware Dataverse flow | 25 min |
-| [Lab 4 — Validate the onboarding form](Instructions/Labs/04-validate-onboarding-form.md) | Register and test synchronous JavaScript validation | 60 min |
-| [Lab 5 — Compare form and API outcomes](Instructions/Labs/05-compare-form-and-api-outcomes.md) | Compare form and API behavior and restore the baseline | 35 min |
+| [1 · Inspect the sample and prepare Dev](Instructions/Labs/01-inspect-and-prepare-dev.md) | Trace a sample request through the app and prepare the Dev solution. | 50 min |
+| [2 · Build the onboarding intake](Instructions/Labs/02-build-the-onboarding-intake.md) | Check that the right request enters the follow-up queue and that the notes field appears when needed. | 55 min |
+| [3 · Record intake receipt](Instructions/Labs/03-record-intake-receipt.md) | Match a receipt flow run to the saved request and compare a create with an edit. | 25 min |
+| [4 · Validate the onboarding form](Instructions/Labs/04-validate-onboarding-form.md) | Test form saves and step through a rejected save with a breakpoint. | 60 min |
+| [5 · Compare form and API outcomes](Instructions/Labs/05-compare-form-and-api-outcomes.md) | Try the same change through the form and API, then verify that the original note is restored. | 35 min |
 
-Work through the labs in order and keep the solution in the same assigned Dev sandbox. Use only the synthetic Harbor records supplied with the lab.
+Complete the labs in order in the same assigned Dev sandbox. Each guide links to the earlier work and resources it requires.
 
-## Training data
+## Course resources
 
-- [Account seed](labfiles/data/accounts.csv)
-- [Guided onboarding requests](labfiles/data/onboarding-requests.csv)
-- [Day 2 test cases](labfiles/data/day02-test-cases.csv)
-
-## Starter assets
-
-- [Day 1 starter setup](labfiles/starter/01-start-here.md)
-- [Day 2 starter setup](labfiles/starter/02-start-here.md)
-- [Unmanaged starter solution](labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip)
-- [Managed starter solution](labfiles/starter/CustomerOnboardingExtension_1_0_0_2_managed.zip)
+- [Schema reference](labfiles/starter/schema.csv)
+- [Account seed](labfiles/data/accounts.csv), [onboarding request inputs](labfiles/data/onboarding-requests.csv), and [form test cases](labfiles/data/day02-test-cases.csv)
+- [Managed QA sample](labfiles/starter/CustomerOnboardingExtension_1_0_0_2_managed.zip) and [unmanaged Dev starter](labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip)
