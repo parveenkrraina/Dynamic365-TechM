@@ -3,12 +3,3 @@ description: "Harbor customer onboarding lab guide"
 baseurl: "/Dynamic-365-CRM-Technical-Training-TechM"
 url: "https://parveenkrraina.github.io"
 repository: "parveenkrraina/Dynamic-365-CRM-Technical-Training-TechM"
-
-markdown: kramdown
-highlighter: rouge
-
-defaults:
-  - scope:
-      path: ""
-    values:
-      layout: default
