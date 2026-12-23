@@ -26,7 +26,7 @@ In Lab 4, JavaScript stopped the published form from saving a request with **Yes
 
 ## Establish a controlled baseline
 
-Create one synthetic request for both tests.
+Use one synthetic request for both tests. In **Active Onboarding Requests**, search for the exact name `Harbor D2 API Control` before selecting **New**. For a rehearsal, reuse an existing row only if its account is `Harbor Demo Account`, **Follow-up required** is **Yes**, and its saved note is `Restore this API control note.` If multiple rows match or the existing row differs, ask the instructor to identify the disposable control. If you reuse a verified row, skip steps 1 and 2.
 
 1. In **Customer Onboarding**, open **Onboarding Requests** and select **New**.
 2. Enter these values:
@@ -49,10 +49,10 @@ Create one synthetic request for both tests.
 
 1. On `Harbor D2 API Control`, keep **Follow-up required** set to **Yes**.
 2. Clear **Follow-up notes** and select **Save**.
-3. Check for the validation message. In a separate app tab, reopen the same request from the list and check that the original note still appears.
+3. Look for `Enter follow-up notes before saving.` In a separate app tab, reopen the same request from the list using the row ID captured earlier. Check the saved **Follow-up notes** there. A notification by itself does not prove the save was cancelled.
 4. Discard the unsaved edit in the first tab. Keep the fresh form open for the API test and use only one editor for this record.
 
-> **You should see…** the form rejects the save and the original note remains in Dataverse. If the blank note persisted, restore the original note and complete the [Lab 4 form check](04-validate-onboarding-form.md#prove-the-behaviour-in-the-app) before continuing.
+> **You should see…** the form rejects the save and the original note remains in Dataverse. If the blank note persisted, restore the original note in the fresh tab, select **Save**, then reload and confirm it persisted. Stop before running the API or connector comparison. In Dev, review [Lab 4 — Attach and publish the library](04-validate-onboarding-form.md#attach-and-publish-the-library). Check the enabled form **On Save** binding, `CustomerOnboarding.onSave`, the execution-context checkbox, and the published library. Rerun the form check and continue only after the fresh tab still shows the original note.
 
 ## Compare the API outcome and restore the record
 
