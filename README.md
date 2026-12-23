@@ -4,10 +4,7 @@
 
 Work through a fictional customer onboarding escalation as Harbor’s activation date moves. Build an extension with Microsoft Dataverse, a model-driven app and Power Automate. Compare form and API behaviour, add server-side validation, verify role-based access and prepare the solution for QA.
 
-<div class="page-actions">
-  <a class="button" href="Instructions/Labs/01-inspect-and-prepare-dev.html">Start with Lab 1</a>
-  <a class="button button-secondary" href="labfiles/starter/01-start-here.html">Check your setup</a>
-</div>
+**Course navigation:** [Start Lab 1](Instructions/Labs/01-inspect-and-prepare-dev.html) · [Day 1 setup](labfiles/starter/01-start-here.html) · [Day 2 baseline](labfiles/starter/02-start-here.html) · [Schema](labfiles/starter/schema.csv)
 
 ## Before you begin
 
