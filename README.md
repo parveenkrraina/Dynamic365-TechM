@@ -1,163 +1,46 @@
-# Dynamics 365 CRM Technical Training - TechM
+# Dynamics 365 CRM Technical Development
 
-This repository contains a hands-on Microsoft Dataverse and model-driven Power Apps training for Dynamics 365 CRM technical learners.
+[![GitHub Pages](https://img.shields.io/badge/Lab_Guide-GitHub_Pages-0f6cbd?style=for-the-badge&logo=github)](https://parveenkrraina.github.io/Dynamic-365-CRM-Technical-Training-TechM/)
 
-The exercises use a synthetic customer-onboarding scenario: a support coordinator must review escalation requests, link them to an Account, and show follow-up guidance only when follow-up is required.
+Work through a fictional customer onboarding escalation as Harbor’s activation date moves. Build an extension with Microsoft Dataverse, a model-driven app and Power Automate. Compare form and API behaviour, add server-side validation, verify role-based access and prepare the solution for QA.
 
-## Training scenario
+<div class="page-actions">
+  <a class="button" href="Instructions/Labs/01-inspect-and-prepare-dev.html">Start with Lab 1</a>
+  <a class="button button-secondary" href="labfiles/starter/01-start-here.html">Check your setup</a>
+</div>
 
-Learners work in an isolated assigned Dev environment and build the **Customer Onboarding Extension** solution across the available exercises.
+## Before you begin
 
-The resulting solution includes:
+| Resource | Purpose |
+|---|---|
+| [Harbor case study](labfiles/starter/D365_CRMTECH_Harbor_Case_Study_v1.0.docx) | Review the scenario and exercise goals |
+| [Day 1 starting state](labfiles/starter/01-start-here.html) | Confirm environment, publisher and access |
+| [Day 2 Dev baseline](labfiles/starter/02-start-here.html) | Verify or restore the continuing Dev build |
+| [Schema reference](labfiles/starter/schema.csv) | Check logical names and agreed metadata |
 
-- an unmanaged **Customer Onboarding Extension** solution;
-- an **Onboarding Request** Dataverse table;
-- an Account lookup and user/team-owned records;
-- an **Onboarding Intake** model-driven form;
-- active and follow-up views;
-- a form-scoped business rule;
-- a **Customer Onboarding** model-driven app; and
-- recorded Day 1 evidence and validation findings.
+Use your assigned **QA** environment for managed sample inspection and your assigned **Dev** sandbox for development. If you’re joining at Lab 3, complete the [Dev baseline check](labfiles/starter/02-start-here.html#confirm-the-data-and-access) first.
 
-## Repository layout
+## Lab navigation
 
-```text
-01-CRM-Technical/
-  Instructions/
-    Labs/
-      01-inspect-and-prepare-dev.md
-      02-build-the-onboarding-intake.md
-      Media/
-  labfiles/
-    data/
-      accounts.csv
-      onboarding-requests.csv
-    starter/
-      CustomerOnboardingExtension_1_0_0_1.zip
-      01-start-here.md
-      day1-evidence.csv
-      schema.csv
-```
+| Lab | Topic | Duration |
+|---|---|---:|
+| [Lab 1 — Inspect the sample and prepare Dev](Instructions/Labs/01-inspect-and-prepare-dev.html) | Inspect the managed sample and create the unmanaged solution | 50 min |
+| [Lab 2 — Build the onboarding intake](Instructions/Labs/02-build-the-onboarding-intake.html) | Create the table, lookup, form, views and business rule | 55 min |
+| [Lab 3 — Record intake receipt](Instructions/Labs/03-record-intake-receipt.html) | Build and verify the solution-aware Dataverse flow | 25 min |
+| [Lab 4 — Validate the onboarding form](Instructions/Labs/04-validate-onboarding-form.html) | Register and test synchronous JavaScript validation | 60 min |
+| [Lab 5 — Compare form and API outcomes](Instructions/Labs/05-compare-form-and-api-outcomes.html) | Compare form and API behavior and restore the baseline | 35 min |
 
-| Path | Purpose |
-| --- | --- |
-| [01-inspect-and-prepare-dev.md](01-CRM-Technical/Instructions/Labs/01-inspect-and-prepare-dev.md) | Inspect the sample app and solution, compare access, examine solution layers and dependencies, and create the learner solution. |
-| [02-build-the-onboarding-intake.md](01-CRM-Technical/Instructions/Labs/02-build-the-onboarding-intake.md) | Build the Onboarding Request table, Account relationship, form, views, app, business rule, and test records. |
-| [schema.csv](01-CRM-Technical/labfiles/starter/schema.csv) | Expected table, primary column, lookup, and column metadata. |
-| [accounts.csv](01-CRM-Technical/labfiles/data/accounts.csv) | Synthetic Account seed containing `Harbor Demo Account`. |
-| [onboarding-requests.csv](01-CRM-Technical/labfiles/data/onboarding-requests.csv) | Guided names and values for the two manual practice requests. |
-| [day1-evidence.csv](01-CRM-Technical/labfiles/starter/day1-evidence.csv) | Evidence log for solution, access, table, view, rule, and validation observations. |
-| [CustomerOnboardingExtension_1_0_0_1.zip](01-CRM-Technical/labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip) | Supplied unmanaged starter solution for the instructor-led or supplied-starter path. |
+Work through the labs in order and keep the solution in the same assigned Dev sandbox. Use only the synthetic Harbor records supplied with the lab.
 
-## Privileges and environment
+## Training data
 
-Before starting, confirm that you have:
+- [Account seed](labfiles/data/accounts.csv)
+- [Guided onboarding requests](labfiles/data/onboarding-requests.csv)
+- [Day 2 test cases](labfiles/data/day02-test-cases.csv)
 
-- a current supported browser;
-- a licensed Power Apps or Dynamics 365 training allocation;
-- maker access to your assigned Dataverse Dev environment;
-- the `d365lab` training publisher, or an allocated publisher with the `d365lab` customization prefix;
-- the supplied sample solution and app; and
-- access to the provisioned `Harbor Demo Account`.
+## Starter assets
 
-Complete Lab 1 before Lab 2. Use the same assigned environment and account throughout the exercises.
-
-## Labs
-
-### Lab 1 - Inspect the CRM sample and prepare the Dev solution
-
-Estimated duration: **50 minutes**
-
-In this lab, learners:
-
-1. verify the assigned Dev environment;
-2. trace a row through the app, table, form, and view;
-3. compare permitted and restricted access observations;
-4. inspect solution layers and component dependencies;
-5. create the unmanaged `Customer Onboarding Extension` solution; and
-6. record their findings in `day1-evidence.csv`.
-
-Start here:
-
-- [01-inspect-and-prepare-dev.md](01-CRM-Technical/Instructions/Labs/01-inspect-and-prepare-dev.md)
-
-### Lab 2 - Build the onboarding intake and follow-up form rule
-
-Estimated duration: **55 minutes**
-
-In this lab, learners:
-
-1. create the Onboarding Request table and primary column;
-2. add the required Account lookup;
-3. create follow-up and receipt columns;
-4. publish the Onboarding Intake form and views;
-5. create and configure the Customer Onboarding model-driven app;
-6. activate a form-scoped business rule that shows or hides Follow-up notes;
-7. create and diagnose the two practice requests; and
-8. test and reverse a follow-up queue transition.
-
-Start here:
-
-- [02-build-the-onboarding-intake.md](01-CRM-Technical/Instructions/Labs/02-build-the-onboarding-intake.md)
-
-## Expected data model
-
-The target Onboarding Request table is:
-
-| Component | Logical name | Data type | Setting |
-| --- | --- | --- | --- |
-| Onboarding Request table | `d365lab_onboardingrequest` | Standard Dataverse table | User or team ownership |
-| Request name | `d365lab_name` | Single line of text | Required |
-| Account | `d365lab_account` | Lookup to Account | Business required |
-| Follow-up required | `d365lab_followuprequired` | Yes/No | Default No |
-| Follow-up notes | `d365lab_followupnotes` | Single line of text, 250 characters | Optional |
-| Intake received | `d365lab_intakereceived` | Yes/No | Default No |
-
-The supplied practice requests are:
-
-| Request name | Account | Follow-up required | Follow-up notes |
-| --- | --- | --- | --- |
-| `Harbor Demo Onboarding` | `Harbor Demo Account` | Yes | `Confirm revised activation date.` |
-| `Harbor Demo Onboarding - Account check` | `Harbor Demo Account` | No | Blank |
-
-## Supplied starter path
-
-Lab 2 includes a supplied-starter path when the required components and synthetic data are already published in the assigned environment.
-
-Import [CustomerOnboardingExtension_1_0_0_1.zip](01-CRM-Technical/labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip) into the assigned Dev environment only when the instructor directs you to use the starter. The package is the `Customer Onboarding Extension` unmanaged solution, version `1.0.0.1`, with the `d365lab` publisher.
-
-The supplied starter provides:
-
-- the `[D365LAB SEED 01] Harbor Follow-up` row;
-- the `[D365LAB SEED 02] Harbor Standard` row;
-- a `Load Sample Data` action;
-- a `Reset Lab Data` action; and
-- a sample follow-up view for confirming filtering behavior.
-
-Use the starter path only when directed by the instructor. Preserve the marked seed names and evidence until the approved reset process.
-
-## Evidence and validation
-
-Do not submit environment IDs, credentials, or live customer data. Record observations in `day1-evidence.csv` and keep evidence references local or in the approved training submission location.
-
-The lab calls out separate checks for:
-
-- solution ownership and publisher;
-- app, form, view, and row access;
-- solution layers and dependencies;
-- lookup resolution;
-- follow-up filtering;
-- business-rule visibility;
-- saved queue transitions;
-- blank-note validation gaps; and
-- starter reset behavior.
-
-## Cleanup
-
-At the end of the labs:
-
-- close unsaved records;
-- restore the original practice notes;
-- keep the learner solution and app for later work;
-- retain the supplied Account and sample solution; and
-- leave environment reset to the lab administrator unless the supplied-starter instructions explicitly assign it.
+- [Day 1 starter setup](labfiles/starter/01-start-here.html)
+- [Day 2 starter setup](labfiles/starter/02-start-here.html)
+- [Unmanaged starter solution](labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip)
+- [Managed starter solution](labfiles/starter/CustomerOnboardingExtension_1_0_0_2_managed.zip)

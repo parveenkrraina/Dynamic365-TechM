@@ -1,0 +1,10 @@
+evidence_id,request,follow_up_required,notes,input_path,expected
+D2-01,Harbor D2 Receipt,No,,New form save,Matching flow run succeeds and receipt becomes Yes
+D2-02,Harbor D2 Receipt - edited,No,,Edit existing receipt request,No corresponding run during comparison window and receipt remains Yes
+D2-03,Harbor D2 Form Control,Yes,,New form save,Form rejects blank notes
+D2-04,Harbor D2 Form Control,Yes,"   ",New form save,Form rejects whitespace or blank if normalized
+D2-05,Harbor D2 Form Control,Yes,Confirm the activation call.,Corrected form save,Notification clears and row is saved
+D2-06,Harbor D2 No Follow-up,No,,New form save,Row is saved with blank notes
+D2-07,Harbor D2 Form Control,Yes,,Debug the invalid save,Inspect context and cancellation without persisting change
+D2-08,Harbor D2 API Control,Yes,Restore this API control note.,Authorized API comparison,Clear may persist under Day 2 baseline then verify restoration
+D2-09,Day 3 handoff,,,Evidence review,Form and API outcomes compared and Day 3 acceptance recorded

@@ -10,6 +10,7 @@ lab:
     primarytopics:
         - 'Microsoft Dataverse'
         - 'Power Apps model-driven apps'
+next_lab: /Instructions/Labs/02-build-the-onboarding-intake.html
 ---
 
 # Inspect the CRM sample and prepare the Dev solution
@@ -23,9 +24,15 @@ This exercise should take approximately **50** minutes to complete.
 1. Assigned Dev environment with Dataverse, approved entitlement, maker access and a current supported browser.
 2. Confirm the [table-authoring prerequisites](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entities-portal).
 
-3. Read [Day 1 starting state](../../labfiles/starter/01-start-here.md) and open the [evidence log](../../labfiles/starter/day1-evidence.csv).
+3. Read [Day 1 starting state](../../labfiles/starter/01-start-here.md).
 
 4. Confirm access to both assigned environments. Use **QA** for the managed sample and **Dev** for your unmanaged learner build. The managed QA sample and unmanaged Dev starter share the same solution unique name. Keep each package in its assigned environment.
+
+### Check the starting inputs
+
+Read the Harbor case study from the Day 1 bundle first. Complete [Day 1 starting state](../../labfiles/starter/01-start-here.md). Before starting, record these values from the instructor’s allocation: exact **QA** and **Dev** labels, your account, whether you are the QA importer, the exact QA synthetic request name, the approved QA comparison identities or demonstration route, and the Dev publisher. If any value is missing, ask the instructor. An unassigned QA import or identity check is **Blocked**. Use the assigned Dev allocation for the authoring tasks only.
+
+Use the QA inspection steps first. Then use [Create and verify the unmanaged solution](#create-and-verify-the-unmanaged-solution) in Dev. If a QA check is unavailable, tell the instructor and continue with your authorized Dev work when the instructor directs.
 
 **Suggested pacing**
 
@@ -39,21 +46,21 @@ Use the supplied sample to identify components and compare access.
 
 1. Sign in to [Power Apps](https://make.powerapps.com/) and select your assigned **QA** sandbox.
 2. In **Solutions**, check for **Customer Onboarding Extension**. If managed **1.0.0.2** is already installed, go to step 6. If an unmanaged copy or unexpected version exists, pause and ask the instructor to confirm your allocation.
-3. If assigned to import, select **Import solution** > **Browse**. Select [CustomerOnboardingExtension_1_0_0_2_managed.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_2_managed.zip) from the [starter folder](../../labfiles/starter/). In shared QA, the instructor or designated importer imports once. If you are not the designated importer, wait for confirmation, then go to step 6.
+3. If assigned to import, select **Import solution** > **Browse**. Select [CustomerOnboardingExtension_1_0_0_2_managed.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_2_managed.zip). In shared QA, the instructor or designated importer imports once. If you are not the designated importer, wait for confirmation, then go to step 6.
 4. Select **Next**. Verify **QA**, solution **CustomerOnboardingExtension**, type **Managed** and version **1.0.0.2**. Select **Import**.
 5. Wait for **Success**. If import fails, record the error and ask the instructor before retrying.
 6. Open **Solutions** > **Managed** > **Customer Onboarding Extension** > **Objects** > **Apps**. On **Customer Onboarding**, choose **More commands** (**…**) > **Play**.
 7. Open **Onboarding Requests** > **Active Onboarding Requests**. Open the instructor-designated synthetic row and verify **Onboarding Intake**. The instructor provisions the row and access separately from the solution import.
 
-> **You should see…** the managed solution and published app in QA. If sample access is blocked, follow the instructor’s demonstration and label the evidence accordingly.
+> **You should see…** the managed solution and published app in QA. If sample access is blocked, follow the instructor’s demonstration.
 
-> **If Power Apps shows “We couldn’t load your data” in QA:** Record the error and notify the instructor. Follow the read-only demonstration if available. Leave live QA import and role evidence **Blocked** until access is restored.
+> **If Power Apps shows “We couldn’t load your data” in QA:** Record the error and notify the instructor. Follow the read-only demonstration if available. The live import and role checks remain pending until access is restored.
 
 ### Trace the app and compare access
 
 Trace a row from its list in the running app to the related solution metadata.
 
-1. Open the verified sample app using **Play**, or follow the instructor’s screen.
+1. Complete [Import and open the managed sample in QA](#import-and-open-the-managed-sample-in-qa), then open the app using **Play** or follow the instructor’s screen.
 2. Select **Onboarding Requests** > **Active Onboarding Requests** and locate the instructor-designated QA sample row.
 3. Open the row.
 4. Record the view name, form or page label, and row name.
@@ -63,13 +70,13 @@ Trace a row from its list in the running app to the related solution metadata.
 7. Inspect **Forms** > **Onboarding Intake**, **Views** > **Active Onboarding Requests**, and **Relationships** for the Account link.
 8. Record which component controls the list and which controls the row layout.
 
-9. Compare the same test row under the permitted and restricted identities only if your instructor has a prepared access fixture. The Dev maker check alone does not prove the restricted outcome. If the comparison fixture is unavailable, mark that part of D1-02 **Blocked** and record the maker observation separately.
+9. Compare the same test row under the permitted and restricted identities only if your instructor has a prepared access fixture. The Dev maker check alone does not prove the restricted outcome. If the comparison fixture is unavailable, tell the instructor which access comparison you could not perform.
 10. Use the instructor-operated comparison if you were issued only a maker identity.
 11. Note whether the app opened for each identity before comparing the row.
 
     - If the restricted identity cannot open the app, record an app access block and leave row access pending.
 
-12. Record D1-02 using the identity labels, observed outcome and access boundary.
+12. Explain which identity could open the app and which could access the row.
 13. Compare with [Dataverse roles and privileges](https://learn.microsoft.com/en-us/power-platform/admin/security-roles-privileges).
 
 > **You should see…** the permitted identity can open its fixture.
@@ -82,7 +89,7 @@ Trace a row from its list in the running app to the related solution metadata.
 
 Use the existing sample fixture to explain why a published component can behave differently and what the component needs to run. Allow 10 minutes within this lab for both checks.
 
-1. In **Power Apps** > **Solutions**, open the supplied sample solution and select the table, form or view named by the instructor.
+1. Return to the same assigned QA solution used in [Trace the app and compare access](#trace-the-app-and-compare-access). Open **Objects** > **Tables** and select the **Onboarding Request** table row for this exercise.
 2. On its command bar select **Advanced** > **See solution layers**.
 3. Follow [inspect solution layers](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/solution-layers).
 
@@ -92,13 +99,13 @@ Use the existing sample fixture to explain why a published component can behave 
    - If you see one layer, record it. Compare two layers only if the instructor can demonstrate a prepared fixture. Otherwise mark that comparison **Blocked**.
 
 6. Return to the sample solution.
-7. Select its designated app or form and open **Advanced** > **Show dependencies**.
+7. Open **Objects** > **Apps**. Select the **Customer Onboarding** model-driven app row and open **Advanced** > **Show dependencies** from its command bar or **More commands** menu.
 8. Open **Uses** and record one dependency the selected component needs.
 9. Open **Used by** and record one observed consumer or record that the tab is empty.
 10. Follow [view component dependencies](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/view-component-dependencies).
 
-11. Record the sample component’s layer and property observations in D1-07.
-12. Keep the dependency findings for D1-08 after creating your solution.
+11. Explain which layer supplies the property you observed.
+12. Use the dependency findings when you compare the sample with your Dev solution.
 
 > **You should see…** a layer list and a dependency report for supported fixture components.
 >
@@ -122,10 +129,10 @@ Use a single named container across all four days. Follow [Create a solution](ht
    - **Name** — `CustomerOnboardingExtension`
    - **Version** — `1.0.0.0`
 
-4. Under **Publisher**, select the allocated training publisher with customization prefix `d365lab`. If it differs, pause and ask the instructor to confirm the allocation.
+4. Under **Publisher**, select the allocated training publisher whose prefix is `d365lab`. If it differs, pause and ask the instructor to confirm the allocation.
 5. Select **Create**.
-6. Open your solution and verify its display name, publisher and unmanaged type. Record **D1-01**.
-7. Record the observed solution type and dependency in **D1-08**. Compare the QA managed sample with your Dev unmanaged learner solution. If QA import or inspection was blocked, record the observed type and mark the unavailable comparison **Blocked**.
+6. Open your solution and verify its display name, publisher and unmanaged type.
+7. Compare the QA managed sample with your Dev unmanaged solution. If QA inspection was blocked, ask the instructor to show the comparison.
 
 > **You should see…** an empty unmanaged solution for a fresh build. A pre-provisioned starter already contains the app and table and uses the Lab 2 starter path. Keep the sample solution for inspection and your learner solution for the build.
 
@@ -139,13 +146,13 @@ Apply what you learned to two requests from the support team. Work independently
 4. Record their exact labels and name the component you would inspect first.
 
 5. A colleague says a specific row is missing.
-6. Use the evidence you captured from the permitted and restricted identities.
+6. Use the results you observed under the permitted and restricted identities.
 7. Record whether each could open the app, which view they used and whether each could see the row.
 
    - If one identity couldn't open the app, record the row check as **Blocked**.
 8. Explain the next check you would run before changing the view or anyone’s roles.
 
-9. Record both findings in **D1-10**, including one observation that supports each conclusion.
+9. Explain both findings to your partner and give one observation that supports each conclusion.
 10. Keep the sample and roles unchanged.
 
     - If the instructor demonstrated the access comparison, label it as instructor-observed.
@@ -157,6 +164,10 @@ Apply what you learned to two requests from the support team. Work independently
 ## Review your results
 
 You traced a sample row through the app and metadata, distinguished an access test from a layout check and set up the Dev solution for the onboarding extension.
+
+## Hand off to Lab 2
+
+In Dev, verify the unmanaged **Customer Onboarding Extension** solution and `d365lab` publisher. On the build route the solution can be empty. An approved pre-imported starter already has the app and table. Verify Harbor Demo Account in Dev as described in [Day 1 starting state](../../labfiles/starter/01-start-here.md), then open [Lab 2 — Choose your Lab 2 path](02-build-the-onboarding-intake.md#choose-your-lab-2-path).
 
 ## Clean up
 

@@ -1,0 +1,11 @@
+# Day 1 starting state
+
+Read the [Harbor case study](D365_CRMTECH_Harbor_Case_Study_v1.0.docx) before Lab 1. Use the environment and account in your private allocation sheet. Open the Power Apps maker portal in a current supported browser. Windows developer tooling starts on Day 3. Ask the lab administrator to confirm the approved Power Apps or Dynamics entitlement, the assigned Dev environment with Dataverse, the `d365lab` publisher, and effective maker privileges. Use only your assigned QA and Dev training environments. The lab uses the standard Account table and a new training table.
+
+1. Check that the supplied maker and runtime URLs point to your allocation. Record the Dev label locally.
+2. Use **QA** for Lab 1 sample inspection. If assigned to import, use [CustomerOnboardingExtension_1_0_0_2_managed.zip](CustomerOnboardingExtension_1_0_0_2_managed.zip). In shared QA, wait for the designated importer. Open **Solutions** > **Managed** > **Customer Onboarding Extension** > **Objects** > **Apps** > **Customer Onboarding** > **…** > **Play**. Use the instructor-designated synthetic QA row.
+3. Switch to **Dev** and check the provisioned Account by exact name: `Harbor Demo Account`. There should be exactly one in your environment. The admin loads the Account before learners begin. Ask the admin to recover missing or duplicate seed data.
+4. In your assigned **Dev** sandbox, create or verify your own unmanaged `Customer Onboarding Extension` solution in Dev. The `Customer Onboarding` app is created inside that solution during Lab 2 or provided by the Lab 2 starter. If you are resuming or have a pre-provisioned starter, verify the existing solution before creating anything.
+5. Complete Lab 1 before Lab 2. Keep your solution, published app and two synthetic practice rows for Day 2. Keep your build in Dev for Days 2 and 3. Follow the instructor’s QA release allocation on Day 4.
+
+Open `schema.csv` for the agreed metadata, `../data/accounts.csv` for the admin seed, `../data/onboarding-requests.csv` for the guided row inputs. Use synthetic data in the training environments. CSVs are UTF-8 with headers. The request CSV is a guided manual-entry and mapping sheet. Its Account name must be resolved to the provisioned Account lookup.

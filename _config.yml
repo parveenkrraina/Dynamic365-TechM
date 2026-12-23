@@ -1,0 +1,11 @@
+title: "Dynamics 365 CRM Technical Development"
+description: "Harbor customer onboarding lab guide"
+theme: minima
+baseurl: "/Dynamic-365-CRM-Technical-Training-TechM"
+url: "https://parveenkrraina.github.io"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
