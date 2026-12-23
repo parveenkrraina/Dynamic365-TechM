@@ -26,7 +26,7 @@ In Lab 4, JavaScript stopped the published form from saving a request with **Yes
 
 ## Establish a controlled baseline
 
-Use one synthetic request for both tests. In **Active Onboarding Requests**, search for the exact name `Harbor D2 API Control` before selecting **New**. For a rehearsal, reuse an existing row only if its account is `Harbor Demo Account`, **Follow-up required** is **Yes**, and its saved note is `Restore this API control note.` If multiple rows match or the existing row differs, ask the instructor to identify the disposable control. If you reuse a verified row, skip steps 1 and 2.
+Use one synthetic request for both tests. In **Active Onboarding Requests**, search for the exact name `Harbor D2 API Control` before selecting **New**. For a rehearsal, reuse an existing row only if its account is `Harbor Demo Account`, **Follow-up required** is **Yes**, and its saved note is `Restore this API control note.` If multiple rows match or the existing row differs, ask the instructor to identify the disposable control. Use one editor throughout. For an existing verified row, skip steps 1 and 2 and reopen it without saving in step 3. Leave **Intake received** unchanged.
 
 1. In **Customer Onboarding**, open **Onboarding Requests** and select **New**.
 2. Enter these values:
@@ -39,7 +39,7 @@ Use one synthetic request for both tests. In **Active Onboarding Requests**, sea
    | **Follow-up notes** | `Restore this API control note.` |
    | **Intake received** | **No** when creating the row |
 
-3. Select **Save**, then reopen the request from the list. Confirm **Request name**, **Account**, **Follow-up required**, and the original note. If the Lab 3 flow sets **Intake received** to **Yes**, leave it as it is.
+3. For a new request, select **Save**. For either path, reopen the request from the list. Confirm **Request name**, **Account**, **Follow-up required**, and the original note. If the Lab 3 flow sets **Intake received** to **Yes**, leave it as it is.
 4. With the saved form open, press **Ctrl+L**. Find `pagetype=entityrecord` and the separate `id=` query parameter. Copy only the value after `id=` up to the next `&` or the end of the URL. Leave the `appid` value in the URL.
 5. Remove the outer braces if present, including encoded braces `%7B` and `%7D`. Keep all hyphens. The GUID has five groups of 8-4-4-4-12 characters. If the URL still shows the grid or a dialog, open the saved row in the main app page. If you cannot identify the row ID, ask the instructor to confirm it before continuing.
 
@@ -70,8 +70,15 @@ If the designer reports **Offline** during **Save and publish**, retry publicati
    | `rowId` | `REPLACE_WITH_API_CONTROL_ROW_GUID` | Row GUID from [Establish a controlled baseline](#establish-a-controlled-baseline), without braces |
 
 4. Save as UTF-8 and confirm the filename ends in `.js`. Copy the full file contents into the **Console** of the same Dev app tab and press **Enter**. If the browser or organization blocks execution, use the [instructor-led comparison](#use-the-instructor-led-connector-comparison-when-needed).
-5. Check the result. If `invalidStatePersisted` is `true`, the API saved **Yes** with blank notes. If the script reports an error, check whether the write was denied or the test could not complete. Ask the instructor to help interpret the result.
-6. Reopen the test request. Verify **Follow-up required** is **Yes**, **Follow-up notes** is `Restore this API control note.`, and **Account** is unchanged. If the note differs, restore it in the form, save, and reopen the row. Tell the instructor immediately if restoration fails.
+5. Wait for **API comparison** or **Comparison stopped**. The script reads the row immediately after the update and attempts restoration before printing the final result.
+
+   | Console output | What you can conclude |
+   |---|---|
+   | `updateAccepted: true` and `invalidStatePersisted: true` | Dataverse returned **Yes** with blank notes before restoration. |
+   | `updateAccepted: true` and `invalidStatePersisted: false` | The update succeeded, but the readback did not show the invalid combination. |
+   | **Comparison stopped** | Check the error and the saved row. Only a rejection that explicitly identifies the follow-up rule confirms server-side enforcement. A permissions error, failed read or restoration error leaves the comparison inconclusive. |
+
+6. Even after an error, open a fresh app tab and reopen the same row from the list. Check its ID, **Account** = `Harbor Demo Account`, **Follow-up required** = **Yes** and **Follow-up notes** = `Restore this API control note.`. If only the note needs repair on the verified row, enter the original text, select **Save**, then reload and verify all three values again. Stop and tell the instructor if the row identity or other values differ, or if restoration fails.
 
 > **You should see…** a comparison of the same change through two paths and a verified, restored test row.
 
@@ -105,9 +112,8 @@ Use this complete script in step 3 of [Compare the API outcome and restore the r
     const before = await Xrm.WebApi.retrieveRecord(table, rowId, query);
     if (before.d365lab_name !== "Harbor D2 API Control" ||
         before.d365lab_followuprequired !== true ||
-        typeof before.d365lab_followupnotes !== "string" ||
-        !before.d365lab_followupnotes.trim()) {
-        throw new Error("Use the exact disposable API control row with Yes and valid notes.");
+        before.d365lab_followupnotes !== "Restore this API control note.") {
+        throw new Error("Check the control name, Yes flag and exact original note before testing.");
     }
 
     let comparison;
@@ -115,7 +121,6 @@ Use this complete script in step 3 of [Compare the API outcome and restore the r
         await Xrm.WebApi.updateRecord(table, rowId, { d365lab_followupnotes: null });
         const after = await Xrm.WebApi.retrieveRecord(table, rowId, query);
         comparison = {
-            rowId,
             updateAccepted: true,
             invalidStatePersisted: after.d365lab_followuprequired === true &&
                 !((after.d365lab_followupnotes || "").trim())
@@ -131,7 +136,7 @@ Use this complete script in step 3 of [Compare the API outcome and restore the r
         if (restored.d365lab_followupnotes !== before.d365lab_followupnotes) {
             throw new Error("Restore the API control's original notes now and verify the row.");
         }
-        console.info("API control notes restored or unchanged.", rowId);
+        console.info("API control notes restored or unchanged.");
     }
     console.info("API comparison", comparison);
 }()).catch((error) => console.error("Comparison stopped. Verify control notes and record the error.", error));
@@ -139,11 +144,14 @@ Use this complete script in step 3 of [Compare the API outcome and restore the r
 
 ## Use the instructor-led connector comparison when needed
 
-1. Give the instructor the row ID of `Harbor D2 API Control` in your assigned Dev environment. The instructor uses **Microsoft Dataverse** > **Update a row**, sets **Table name** to **Onboarding Requests**, pastes the GUID into **Row ID**, and clears **Follow-up notes** with the expression `json('null')`.
-2. Reopen the same request and check whether the note was cleared while **Follow-up required** stayed **Yes**. If the update was rejected, check the error with the instructor.
-3. Watch the instructor restore `Restore this API control note.`. Reopen the request and verify that the original note is saved.
+1. Confirm the instructor’s flow uses **Dev**. Recheck the saved request, account, **Yes** flag and exact original note. Use the same verified GUID for both runs.
+2. In **Microsoft Dataverse** > **Update a row**, set **Table name** to **Onboarding Requests** and **Row ID** to that GUID. For **Follow-up notes**, enter `json('null')` as an expression. An empty input skips the column. Leave all other columns untouched. Run once.
+3. Check the run status. A successful run alone does not show which values persisted.
 
-![Dev run history for the instructor-led connector comparison](../../labfiles/media/api-run-history.jpg)
+   ![Example run history showing Test succeeded and a duration, without saved field values.](../../labfiles/media/api-run-history.jpg)
+
+4. Before restoring, reopen the same row in a fresh tab. Check whether **Follow-up required** is still **Yes** and **Follow-up notes** is blank. If the run failed, inspect the error and still check the row. A permissions failure cannot establish that the rule ran.
+5. If the note was cleared, replace the expression with the literal text `Restore this API control note.` and run the same action again. Reopen the row in another fresh tab and verify the account, flag and original note as in [step 6 of the API comparison](#compare-the-api-outcome-and-restore-the-record). Use the form repair there if needed. Report this as a connector comparison. The direct API test remains pending unless run separately.
 
 ## Define the Day 3 acceptance evidence
 
@@ -160,4 +168,4 @@ Lab 4 added feedback and validation to the published form. Lab 5 tested whether 
 1. Close developer tools and leave the test row with its original valid note.
 2. Keep the Dev solution, the Day 1 practice requests, and the shared Account for the next session.
 
-[Microsoft Learn — Record URL parameters](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/open-forms-views-dialogs-reports-url) · [Get the client URL](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-utility/getglobalcontext/getclienturl) · [Update a record](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi/updaterecord) · [Retrieve a record](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi/retrieverecord)
+[Microsoft Learn — Record URL parameters](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/open-forms-views-dialogs-reports-url) · [Get the client URL](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-utility/getglobalcontext/getclienturl) · [Update a record](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi/updaterecord) · [Retrieve a record](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi/retrieverecord) · [Update a row](https://learn.microsoft.com/en-us/power-automate/dataverse/update) · [JSON expression](https://learn.microsoft.com/en-us/azure/logic-apps/expression-functions-reference#json)
