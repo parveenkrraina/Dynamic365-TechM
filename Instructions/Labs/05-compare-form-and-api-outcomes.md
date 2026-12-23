@@ -84,6 +84,8 @@ If the designer reports **Offline** during **Save and publish**, retry publicati
 
 > **Verified after reopening in Dev.** The header showed **Harbor D2 API Control – Saved**. On **General**, **Account** was `Harbor Demo Account`, **Follow-up required** was **Yes**, and **Follow-up notes** read `Restore this API control note.` The blank note appeared in the earlier API readback. The reopened form shows the state after restoration. Leave **Intake received** unchanged.
 
+![The Console shows updateAccepted and invalidStatePersisted as true. The reopened Harbor D2 API Control form shows Yes and the restored note.](../../labfiles/media/lab5-api-comparison-restored.png)
+
 ## Create the comparison file
 
 Use this complete script in step 3 of [Compare the API outcome and restore the record](#compare-the-api-outcome-and-restore-the-record).
