@@ -78,6 +78,8 @@ If the designer reports **Offline** during **Save and publish**, retry publicati
    | `updateAccepted: true` and `invalidStatePersisted: false` | The update succeeded, but the readback did not show the invalid combination. |
    | **Comparison stopped** | Check the error and the saved row. Only a rejection that explicitly identifies the follow-up rule confirms server-side enforcement. A permissions error, failed read or restoration error leaves the comparison inconclusive. |
 
+   **Dev rehearsal result.** The form blocked the save. The direct API returned `updateAccepted: true` and `invalidStatePersisted: true`. At readback, Harbor was still flagged for follow-up, but the next coordinator had no instructions. The script captured that result before restoring the note, even though the Console printed `API control notes restored or unchanged.` first. Expand **API comparison** to check both values in your own run.
+
 6. Even after an error, open a fresh app tab and reopen the same row from the list. Check its ID, **Account** = `Harbor Demo Account`, **Follow-up required** = **Yes** and **Follow-up notes** = `Restore this API control note.`. If only the note needs repair on the verified row, enter the original text, select **Save**, then reload and verify all three values again. Stop and tell the instructor if the row identity or other values differ, or if restoration fails.
 
 > **You should see…** a comparison of the same change through two paths and a verified, restored test row.
