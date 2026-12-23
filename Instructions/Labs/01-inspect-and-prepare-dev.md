@@ -15,9 +15,11 @@ next_lab: /Instructions/Labs/02-build-the-onboarding-intake.md
 
 # Inspect the CRM sample and prepare the Dev solution
 
-In this exercise you will identify the app, table, form and view, compare access observations and create your unmanaged Dev solution. A support coordinator receives a synthetic escalation after a customer activation date moves. The current training scenario represents an inbox-based handoff with no dependable view of who needs follow-up. You will inspect how the training app surfaces Dataverse rows, then create the container in which the four-day extension will be built.
+**Day 1 · 50 minutes**
 
-This exercise should take approximately **50** minutes to complete.
+Harbor’s activation date has moved. The support coordinator receives the escalation, but the team has no dependable way to see who owns the next action. Before building an intake, you need to see how the sample app displays requests and how the environment and user’s access affect what appears.
+
+In this exercise, you will inspect the managed sample in **QA**, trace a request from the app to its form and view, and compare access where the instructor has prepared both identities. Then you will create or verify the unmanaged solution in **Dev** that Lab 2 will use.
 
 ## Before you start
 
@@ -44,6 +46,8 @@ Use the supplied sample to identify components and compare access.
 
 ### Import and open the managed sample in QA
 
+Open the supplied QA fixture so you can see the application before building your extension.
+
 1. Sign in to [Power Apps](https://make.powerapps.com/) and select your assigned **QA** sandbox.
 2. In **Solutions**, check for **Customer Onboarding Extension**. If managed **1.0.0.2** is already installed, go to step 6. If an unmanaged copy or unexpected version exists, pause and ask the instructor to confirm your allocation.
 3. If assigned to import, select **Import solution** > **Browse**. Select [CustomerOnboardingExtension_1_0_0_2_managed.zip](../../labfiles/starter/CustomerOnboardingExtension_1_0_0_2_managed.zip). In shared QA, the instructor or designated importer imports once. If you are not the designated importer, wait for confirmation, then go to step 6.
@@ -57,6 +61,8 @@ Use the supplied sample to identify components and compare access.
 > **If Power Apps shows “We couldn’t load your data” in QA:** Record the error and notify the instructor. Follow the read-only demonstration if available. The live import and role checks remain pending until access is restored.
 
 ### Trace the app and compare access
+
+Identify which view controls the list, which form controls the opened row and whether an access difference occurs before or after the app opens.
 
 Trace a row from its list in the running app to the related solution metadata.
 
@@ -118,6 +124,8 @@ Use the existing sample fixture to explain why a published component can behave 
 Create the development container that you will use across the four days.
 
 ### Create and verify the unmanaged solution
+
+Switch to Dev now. This is the solution you will extend in Lab 2.
 
 Use a single named container across all four days. Follow [Create a solution](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-solution).
 
