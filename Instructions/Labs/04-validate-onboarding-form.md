@@ -13,26 +13,23 @@ next_lab: /Instructions/Labs/05-compare-form-and-api-outcomes.md
 
 # Validate the onboarding form
 
-Day 1 showed or hid notes. The Harbor coordinator now needs feedback while editing and must provide a substantive note before saving a follow-up request in the configured form.
+**Day 2 · 60 minutes**
 
-In this exercise, you will:
+Lab 2 showed the **Follow-up notes** field when follow-up was required, but the coordinator could still save a request without a next action. A request could appear in Harbor’s follow-up queue with no instructions for the person taking it over.
 
-- Write a predicate using the two Dataverse attributes and check whitespace.
-- Register JavaScript on both column **On Change** events and form **On Save**.
-- Verify rejection, correction and the No branch.
-- Debug one invalid save with browser developer tools.
-
-Allow **60 minutes**. Spend 12 minutes on the predicate, 18 on publication and registration, 20 on the test matrix and 10 on diagnosis.
+In this exercise, you will add JavaScript to the published **Onboarding Intake** form. You will test a blank note, a whitespace-only note, a corrected note and the **No** branch. Then you will use a breakpoint to see where the form cancels an invalid save. Lab 5 uses this working form to compare a direct Dataverse update.
 
 ## Before you start
 
 If this is your first Day 2 activity, follow [Set up your Day 2 Dev baseline](../../labfiles/starter/02-start-here.md). The supplied unmanaged solution ZIP is in `labfiles/starter`.
 
-Use your assigned Dev and the Day 1 **Onboarding Intake** form. Open the [test cases](../../labfiles/data/day02-test-cases.csv). Have a plain-text editor ready. Use Node.js only if you run the optional local checks.
+Use your assigned Dev and the Day 1 **Onboarding Intake** form. Open the [test cases](../../labfiles/data/day02-test-cases.csv). Have a plain-text editor ready.
 
 **Required from earlier labs:** Use the published **Onboarding Intake** form, both follow-up columns and the active visibility rule from [Day 1 Lab 2 — Publish the form, views and app](02-build-the-onboarding-intake.md#publish-the-form-views-and-app) and [Apply the follow-up rule](02-build-the-onboarding-intake.md#apply-the-follow-up-rule). If they are absent, use [Day 2 baseline recovery](../../labfiles/starter/02-start-here.md) or return to those Day 1 sections. Follow [Lab 3 — Verify a create and compare an edit](03-record-intake-receipt.md#verify-a-create-and-compare-an-edit) before starting. If the flow is blocked, retain that result and continue with instructor approval. The form check does not rely on the receipt flow succeeding.
 
 ## Create the JavaScript file and write the predicate
+
+Create the file from the inline code and complete the validation condition before uploading it.
 
 1. Create a local folder named `Day02-Harbor`. In your editor, create a blank plain-text file in that folder.
 2. Copy the complete JavaScript block below into the file. Save it as `onboarding-form.js` using UTF-8. If your editor adds a text extension, use **Save as type > All files** and verify the filename ends in `.js`.
@@ -98,9 +95,11 @@ return required.getValue() === true && !(notes.getValue() || "").trim();
 ~~~
 
 5. Save `onboarding-form.js`. Check that the placeholder error is gone. Review the shared evaluator. **On Change** updates the banner, **On Save** can cancel the save, and a corrected value clears the same notification.
-6. For the optional local check, use [Create and run the local test file](#create-and-run-the-local-test-file-optional). Otherwise continue to **Attach and publish the library**.
+6. Continue to [Attach and publish the library](#attach-and-publish-the-library).
 
 ## Attach and publish the library
+
+Connect the library to the form. **On Change** gives feedback as the coordinator edits values. **On Save** applies the validation before this form saves.
 
 1. In **Power Apps**, select the assigned Dev and open **Solutions** > **Customer Onboarding Extension**.
 2. In the solution, select **New** > **More** > **Web resource**. In **New web resource**, select **Choose file** and open the `onboarding-form.js` you saved in [Create the JavaScript file and write the predicate](#create-the-javascript-file-and-write-the-predicate).
@@ -129,6 +128,8 @@ return required.getValue() === true && !(notes.getValue() || "").trim();
 
 ## Prove the behaviour in the app
 
+Test in the published app and check which changes actually persisted in Dataverse.
+
 1. In **Onboarding Requests**, open a new form and enter `Harbor D2 Form Control` linked to `Harbor Demo Account`. Set **Intake received** to **No**.
 2. Set **Follow-up required** to **Yes**. Leave **Follow-up notes** blank.
 3. Move focus out of the edited field. Observe the banner, then select **Save**. In a second tab, confirm no row with the exact name was created.
@@ -144,6 +145,8 @@ return required.getValue() === true && !(notes.getValue() || "").trim();
 > Use the same saved **Harbor D2 Form Control** created during **Prove the behaviour in the app**. If the corrected save did not persist, finish that checkpoint before debugging an edit.
 
 ## Debug a failed save
+
+Pause the published handler to see how it decides whether to cancel a save.
 
 1. Open the published **Onboarding Intake** record `Harbor D2 Form Control` with **Follow-up required** set to **Yes** and valid saved notes. Use the Dynamics 365 record tab.
 2. Press **F12** or **Ctrl+Shift+I**. Select **Sources**. If the tabs are collapsed, open the overflow menu and select **Sources**.
