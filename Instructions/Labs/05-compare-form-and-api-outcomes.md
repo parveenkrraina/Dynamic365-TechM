@@ -7,7 +7,7 @@ lab:
   islab: true
   status: 'in-development'
   targetDate: '2026-12-24'
-previous_lab: /Instructions/Labs/04-validate-onboarding-form.html
+previous_lab: /Instructions/Labs/04-validate-onboarding-form.md
 ---
 
 # Compare form and API write outcomes
@@ -129,7 +129,7 @@ Copy this complete block into the local `compare-api-update.js` file. Substitute
 2. Watch the instructor restore the original note and verify it after reload. Record the connector outcome separately from a direct `Xrm.WebApi` caller test.
 3. Use **Instructor-observed** if the instructor performed the run. Mark the direct caller route **Blocked** if browser or organization policies prevent it.
 
-![Dev history for the instructor’s one-off Dataverse connector comparison.](../../labfiles/media/api-run-history.jpg){width=5.6in}
+   <img src="../../labfiles/media/api-run-history.jpg" alt="Dev history for the instructor’s one-off Dataverse connector comparison." width="538" style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
 
 ## Define the Day 3 acceptance evidence
 

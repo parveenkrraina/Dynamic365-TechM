@@ -10,8 +10,8 @@ lab:
     primarytopics:
         - 'Microsoft Dataverse'
         - 'Power Apps model-driven apps'
-previous_lab: /Instructions/Labs/01-inspect-and-prepare-dev.html
-next_lab: /Instructions/Labs/03-record-intake-receipt.html
+previous_lab: /Instructions/Labs/01-inspect-and-prepare-dev.md
+next_lab: /Instructions/Labs/03-record-intake-receipt.md
 ---
 
 # Build the onboarding intake and follow-up form rule
@@ -163,7 +163,7 @@ Show the notes prompt when the coordinator marks the request for follow-up.
 13. Confirm the prompt.
 14. Reopen the published app and try both values on a new unsaved record.
 
-![Microsoft Learn reference showing the condition position in the rule designer.](../../labfiles/media/rule-condition.png)
+<img src="../../labfiles/media/rule-condition.png" alt="Microsoft Learn reference showing the condition position in the rule designer." style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
 
 *Microsoft Learn reference UI. Your rule names, fields and values come from this exercise.*
 
@@ -224,17 +224,6 @@ Check the two inputs before handing your Dev work to Day 2.
 > **You should see…** two linked requests, exactly one of those two in the review view, a restored note on the Yes row, and both receipts **No**.
 >
 > **If a duplicate exists:** Flag it for the instructor and use the row identifiers you captured to distinguish the two saved rows.
-
-## Capture an onboarding request row ID
-
-1. In the published **Customer Onboarding** app in your assigned **Dev** environment, open **Onboarding Requests**. Select the saved request named in the current lab task. Verify **Request name** and **Account** on the form.
-2. With the saved form open, select the browser address bar with **Ctrl+L**. In the URL find `pagetype=entityrecord` and the separate `id=` parameter. Copy only the value after `id=` up to the next `&` or the end of the address.
-3. Remove the outer `%7B` and `%7D` if present (or literal braces). Keep all hyphens. The result has five groups in an 8-4-4-4-12 pattern. Leave the `appid` value in the URL.
-4. If the address shows only the grid or a dialog, close the dialog and open the saved row from the grid in the main app page. If you still cannot identify the row unambiguously, stop and ask the instructor to show the saved form URL in your assigned environment.
-
-> **You should see…** one GUID for the saved request. Capture each request separately, since sharing an Account does not give them the same row ID.
-
-[Microsoft Learn — Record URL parameters](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/open-forms-views-dialogs-reports-url)
 
 ### Diagnose the missing queue entry
 
@@ -313,12 +302,12 @@ Use this walkthrough after confirming the supplied starter is present in your as
 6. Select **Load Sample Data** again.
 7. Confirm that each marked request still appears once.
 
-   ![Dev after loading the two marked synthetic requests.](../../labfiles/media/dev-loaded-grid.jpg)
+   <img src="../../labfiles/media/dev-loaded-grid.jpg" alt="Dev after loading the two marked synthetic requests." style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
 
 8. Switch to **Requests Requiring Follow-up**.
 9. Confirm that only the first marked row appears.
 
-   ![Dev follow-up queue with only the Yes request.](../../labfiles/media/dev-follow-up-view.jpg)
+   <img src="../../labfiles/media/dev-follow-up-view.jpg" alt="Dev follow-up queue with only the Yes request." style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
 10. Open that row and check the form.
 
     - **Account** — `Harbor Demo Account`

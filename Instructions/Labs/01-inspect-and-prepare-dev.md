@@ -10,7 +10,7 @@ lab:
     primarytopics:
         - 'Microsoft Dataverse'
         - 'Power Apps model-driven apps'
-next_lab: /Instructions/Labs/02-build-the-onboarding-intake.html
+next_lab: /Instructions/Labs/02-build-the-onboarding-intake.md
 ---
 
 # Inspect the CRM sample and prepare the Dev solution

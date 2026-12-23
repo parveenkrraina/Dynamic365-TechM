@@ -7,8 +7,8 @@ lab:
   islab: true
   status: 'in-development'
   targetDate: '2026-12-24'
-previous_lab: /Instructions/Labs/02-build-the-onboarding-intake.html
-next_lab: /Instructions/Labs/04-validate-onboarding-form.html
+previous_lab: /Instructions/Labs/02-build-the-onboarding-intake.md
+next_lab: /Instructions/Labs/04-validate-onboarding-form.md
 ---
 
 # Record intake receipt in Dataverse
@@ -48,7 +48,7 @@ Review the [starting state](../../labfiles/starter/02-start-here.md). Open [Powe
    | Select columns | Leave blank |
    | Filter rows | Leave blank |
 
-![Dev trigger card with Added, Onboarding Requests and User scope.](../../labfiles/media/dataverse-added-trigger.jpg){width=4.1in}
+   <img src="../../labfiles/media/dataverse-added-trigger.jpg" alt="Dev trigger card with Added, Onboarding Requests and User scope." width="394" style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
 
 7. In the solution, verify the trigger uses a Microsoft Dataverse connection reference bound to the approved Dev connection. Use the existing approved reference if available. Have the lab admin resolve an unbound or unauthorized connection.
 8. Under the trigger select **+ New step** in the classic designer shown in the guide. In the new designer select the **+** below the trigger, then **Add an action**. Search for **Update a row** and select the action from **Microsoft Dataverse**.
@@ -60,7 +60,7 @@ Review the [starting state](../../labfiles/starter/02-start-here.md). Open [Powe
    | Row ID | The trigger's unique request identifier |
    | Intake received | **Yes** |
 
-![The action uses the Onboarding Request identifier token for Row ID.](../../labfiles/media/dataverse-update-row.jpg){width=4.1in}
+   <img src="../../labfiles/media/dataverse-update-row.jpg" alt="The action uses the Onboarding Request identifier token for Row ID." width="394" style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
 
 10. Use the same approved connection reference for the action. Leave unrelated fields empty.
 11. In **Row ID**, select the trigger’s **Onboarding Request** token with the description **Unique identifier for entity instances**. Leave lookup tokens unselected. If the token is missing or ambiguous, use [Verify the primary ID column and bind it](#verify-the-primary-id-column-and-bind-it). In the classic designer, select **Show advanced options** to find **Intake received** if it is not shown.
@@ -91,7 +91,7 @@ Review the [starting state](../../labfiles/starter/02-start-here.md). Open [Powe
 
 3. Save the record. Confirm its owner matches the allocated trigger scope. Follow [Capture an onboarding request row ID](02-build-the-onboarding-intake.md#capture-an-onboarding-request-row-id) for `Harbor D2 Receipt` and retain the GUID for the run comparison.
 4. In Power Automate, open **Solutions** > **Customer Onboarding Extension** > **Record Harbor Intake Receipt**. In **28-day run history**, open the run matching the creation time. Expand the trigger and **Update a row** cards. Compare the trigger output’s request ID and action input **Row ID** with the saved request GUID.
-![Dev run history shows Status and Duration for each receipt run.](../../labfiles/media/receipt-run-history.jpg){width=5.6in}
+   <img src="../../labfiles/media/receipt-run-history.jpg" alt="Dev run history shows Status and Duration for each receipt run." width="538" style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
 
 5. After **Update a row** succeeds, refresh or reopen the request and confirm **Intake received** is **Yes**. In the matching run details, verify the start time and successful status.
 6. Edit the same row's name to `Harbor D2 Receipt - edited`. Save it and note the edit time for the run-history comparison.

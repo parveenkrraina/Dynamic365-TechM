@@ -7,8 +7,8 @@ lab:
   islab: true
   status: 'in-development'
   targetDate: '2026-12-24'
-previous_lab: /Instructions/Labs/03-record-intake-receipt.html
-next_lab: /Instructions/Labs/05-compare-form-and-api-outcomes.html
+previous_lab: /Instructions/Labs/03-record-intake-receipt.md
+next_lab: /Instructions/Labs/05-compare-form-and-api-outcomes.md
 ---
 
 # Validate the onboarding form
@@ -119,7 +119,7 @@ return required.getValue() === true && !(notes.getValue() || "").trim();
 9. Repeat the **On Change** registration on **Follow-up notes** with the same function and context setting.
 10. In **Tree view**, select the top-level **Onboarding Intake** form. Open **Events** > **On Save** > **+ Event Handler** and select the same library.
 11. Set **Function** to `CustomerOnboarding.onSave`. Enable it and select **Pass execution context as first parameter**. Leave optional parameters blank and select **Done**.
-![Onboarding Intake Events tab with the On Save handler registered.](../../labfiles/media/form-save-handler.jpg){width=2.45in}
+   <img src="../../labfiles/media/form-save-handler.jpg" alt="Onboarding Intake Events tab with the On Save handler registered." width="235" style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
 
 12. Save and publish the form. Open the published **Customer Onboarding** app in a fresh tab and verify the active form is **Onboarding Intake**.
 
@@ -132,7 +132,7 @@ return required.getValue() === true && !(notes.getValue() || "").trim();
 1. In **Onboarding Requests**, open a new form and enter `Harbor D2 Form Control` linked to `Harbor Demo Account`. Set **Intake received** to **No**.
 2. Set **Follow-up required** to **Yes**. Leave **Follow-up notes** blank.
 3. Move focus out of the edited field. Observe the banner, then select **Save**. In a second tab, confirm no row with the exact name was created.
-![The published intake shows the follow-up notes message for the invalid edit.](../../labfiles/media/validation-banner.jpg){width=5.6in}
+   <img src="../../labfiles/media/validation-banner.jpg" alt="The published intake shows the follow-up notes message for the invalid edit." width="538" style="display: block; max-width: 100%; height: auto; margin: 1rem auto;">
 
 4. Enter spaces in **Follow-up notes** and move focus away. Save again. Check whether the browser or app normalized the spaces to an empty value and whether the save was blocked.
 5. Enter `Confirm the activation call.` and move focus away. Confirm the banner clears. Save and verify the row exists with the expected note.
@@ -155,61 +155,6 @@ return required.getValue() === true && !(notes.getValue() || "").trim();
 8. Remove the breakpoint. If developer tools are restricted, follow the instructor’s demonstration when available.
 
 > **You should see…** the published JavaScript pause at the invalid-save branch, followed by the original note still present in a fresh read. If the source resolves but the breakpoint never hits, check the active form, published library, enabled **On Save** binding and execution-context checkbox.
-
-## Create and run the local test file (optional)
-
-1. Create a second plain-text file in `Day02-Harbor`. Paste the block below and save as `test-onboarding-form.cjs` in UTF-8. Check the file extension.
-2. Open a terminal in `Day02-Harbor` and run `node test-onboarding-form.cjs onboarding-form.js`.
-
-~~~javascript
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const vm = require("node:vm");
-
-const script = process.argv[2];
-if (!script) {
-    throw new Error("Usage: node test-onboarding-form.cjs path/to/onboarding-form.js");
-}
-const sandbox = { window: {}, console: { error() {} } };
-vm.runInNewContext(fs.readFileSync(script, "utf8"), sandbox);
-const api = sandbox.window.CustomerOnboarding;
-
-const cases = [
-    ["Yes and null notes", true, null, true],
-    ["Yes and empty notes", true, "", true],
-    ["Yes and whitespace only", true, " \t ", true],
-    ["Yes and corrected notes", true, " Confirm call. ", false],
-    ["No and empty notes", false, "", false],
-    ["Missing form attribute", true, undefined, true]
-];
-for (const [label, required, notes, shouldBlock] of cases) {
-    let blocked = false;
-    let banner = "previous error";
-    const columns = {
-        d365lab_followuprequired: { getValue: () => required },
-        d365lab_followupnotes: notes === undefined ? null : { getValue: () => notes }
-    };
-    const context = {
-        getFormContext: () => ({
-            getAttribute: (name) => columns[name],
-            ui: {
-                setFormNotification: (message) => { banner = message; },
-                clearFormNotification: () => { banner = ""; }
-            }
-        }),
-        getEventArgs: () => ({ preventDefault() { blocked = true; } })
-    };
-    api.onChange(context);
-    assert.equal(blocked, false, label + " change attempted to cancel save");
-    assert.equal(Boolean(banner), shouldBlock, label + " change feedback");
-    api.onSave(context);
-    assert.equal(blocked, shouldBlock, label + " save");
-    assert.equal(Boolean(banner), shouldBlock, label + " save feedback");
-    console.log("PASS " + label);
-}
-~~~
-
-> **You should see…** six passing cases. If a valid case fails, check the TODO replacement, Boolean comparison, null handling and trimming before uploading.
 
 ## Summary
 
