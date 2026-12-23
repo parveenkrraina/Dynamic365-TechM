@@ -1,10 +1,18 @@
+<div class="course-hero">
+
 # Dynamics 365 CRM Technical Development
 
-[![GitHub Pages](https://img.shields.io/badge/Lab_Guide-GitHub_Pages-0f6cbd?style=for-the-badge&logo=github)](https://parveenkrraina.github.io/Dynamic-365-CRM-Technical-Training-TechM/)
+<p class="course-kicker">Hands-on learning path · Microsoft Dataverse · Power Platform</p>
 
-Work through a fictional customer onboarding escalation as Harbor’s activation date moves. Build an extension with Microsoft Dataverse, a model-driven app and Power Automate. Compare form and API behaviour, add server-side validation, verify role-based access and prepare the solution for QA.
+Work through a fictional customer onboarding escalation as Harbor’s activation date moves. Build an extension with Dataverse, a model-driven app and Power Automate, then validate it across form and API boundaries.
 
-**Course navigation:** [Start Lab 1](Instructions/Labs/01-inspect-and-prepare-dev.html) · [Day 1 setup](labfiles/starter/01-start-here.html) · [Day 2 baseline](labfiles/starter/02-start-here.html) · [Schema](labfiles/starter/schema.csv)
+<div class="course-actions">
+  <a class="course-action course-action-primary" href="Instructions/Labs/01-inspect-and-prepare-dev.html">Start Lab 1</a>
+  <a class="course-action" href="labfiles/starter/01-start-here.html">Check setup</a>
+  <a class="course-action" href="labfiles/starter/schema.csv">View schema</a>
+</div>
+
+</div>
 
 ## Before you begin
 
