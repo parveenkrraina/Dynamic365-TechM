@@ -82,7 +82,7 @@ If the designer reports **Offline** during **Save and publish**, retry publicati
 
 6. Even after an error, open a fresh app tab and reopen the same row from the list. Check its ID, **Account** = `Harbor Demo Account`, **Follow-up required** = **Yes** and **Follow-up notes** = `Restore this API control note.`. If only the note needs repair on the verified row, enter the original text, select **Save**, then reload and verify all three values again. Stop and tell the instructor if the row identity or other values differ, or if restoration fails.
 
-> **You should see…** a comparison of the same change through two paths and a verified, restored test row.
+> **Verified after reopening in Dev.** The header showed **Harbor D2 API Control – Saved**. On **General**, **Account** was `Harbor Demo Account`, **Follow-up required** was **Yes**, and **Follow-up notes** read `Restore this API control note.` The blank note appeared in the earlier API readback. The reopened form shows the state after restoration. Leave **Intake received** unchanged.
 
 ## Create the comparison file
 
